@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>📚 Classroom Homework</title>
+<title>Classroom Homework</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0NiIgaGVpZ2h0PSIxNDY2IiB2aWV3Qm94PSIwIDAgMTQ0NiAxNDY2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTExNyAyNTBINDU3QzM0Mi42NzcgMjUwIDI1MCAzNDIuNjc3IDI1MCA0NTdWODQ5SDk2OVY5OTlIMjUwVjE0NjZIMFY0NTdDMCAyMDQuNjA2IDIwNC42MDYgOC41Njg4OWUtMDYgNDU3IDBIMTExN1YyNTBaTTE0NDYgMTAwOUMxNDQ2IDEyNjAuNDEgMTI0Mi45OSAxNDY0LjQgOTkxLjk1NSAxNDY1Ljk5TDk4OSAxNDY2SDMzMFYxMjE2SDk4OUMxMTAzLjMyIDEyMTYgMTE5NiAxMTIzLjMyIDExOTYgMTAwOVY2MjhINDY0VjQ3OEgxMTk2VjMwOUgxMTk3VjBIMTQ0NlYxMDA5WiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzUzNjhfNykiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl81MzY4XzciIHgxPSIxNDM5IiB5MT0iLTMuNDk5NzEiIHgyPSItMTg2LjExMiIgeTI9IjI3NS42NTMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzQ5QzI5NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMjdFQ0EiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -220,10 +221,12 @@ function load(){
     });
     const seeded=new Set(p&&Array.isArray(p._seededIds)?p._seededIds:(p&&p._seeded?['teddy-doll-u6']:[]));
     const SEEDS=[
-      {id:'teddy-doll-u6',text:'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)',link:'jupiter/unit6/listen_and_circle/index.html'},
-      {id:'picnic-u6',text:"Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)",link:'jupiter/unit6/jupiter/picnic_listen_and_choose/index.html'},
-      {id:'who-says-u6',text:'Who says it? Teddy or Doll (Unit 6, p. 63)',link:'jupiter/unit6/teddy_or_doll/index.html'}
+      {id:'teddy-doll-u6',text:'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)',link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/listen_and_circle/index.html'},
+      {id:'picnic-u6',text:"Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)",link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/picnic_listen_and_choose/index.html'},
+      {id:'who-says-u6',text:'Who says it? Teddy or Doll (Unit 6, p. 63)',link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/teddy_or_doll/index.html'}
     ];
+    // keep the built-in homework pointing at the current web addresses
+    SEEDS.forEach(t=>{const old=base.Jupiter.tasks.find(z=>z.id===t.id);if(old)old.link=t.link});
     SEEDS.forEach(t=>{if(!seeded.has(t.id)){if(!base.Jupiter.tasks.some(z=>z.id===t.id||(z.text===t.text&&z.link===t.link)))base.Jupiter.tasks.push({...t,done:{}});seeded.add(t.id)}});
     base._seededIds=[...seeded];
   }catch(e){}
