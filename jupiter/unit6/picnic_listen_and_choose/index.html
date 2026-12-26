@@ -103,7 +103,7 @@
   <section id="start" class="screen active">
     <h1>At the <span class="t">picnic</span></h1>
     <p class="sub">Listen to Teddy and Doll. What food are they talking about? Do they like it?</p>
-    <img class="scene" src="assets/scene.jpg" alt="Teddy and Doll at a picnic">
+    <img class="scene" src="../assets/scene.jpg" alt="Teddy and Doll at a picnic">
     <div class="btnrow">
       <button class="bigbtn purple" id="btnAll">🎧 Whole dialogue</button>
       <button class="bigbtn orange" id="btnStart">▶ Play</button>
@@ -120,7 +120,7 @@
     </div>
     <div class="card" id="card">
       <div class="who">
-        <img id="whoImg" src="assets/teddy.png" alt="Teddy">
+        <img id="whoImg" src="../assets/teddy.png" alt="Teddy">
         <div>
           <div class="step" id="stepLabel">Step 1</div>
           <div class="q" id="q">Which food do you hear?</div>
@@ -150,8 +150,8 @@
     <div class="score" id="finalScore"></div>
     <p class="msg" id="finalMsg"></p>
     <div>
-      <img src="assets/teddy.png" alt="Teddy">
-      <img src="assets/doll.png" alt="Doll">
+      <img src="../assets/teddy.png" alt="Teddy">
+      <img src="../assets/doll.png" alt="Doll">
     </div>
     <div>
       <button class="bigbtn orange" id="btnAgain">↻ Play again</button>
@@ -160,7 +160,7 @@
 
 </div>
 
-<audio id="audio" src="assets/Pg063_6.10.mp3" preload="auto"></audio>
+<audio id="audio" src="../assets/Pg063_6.10.mp3" preload="auto"></audio>
 
 <script>
 // ===== Lines from Pupil's Book Class Audio 6.10 (Unit 6, p. 63, exercise 2) =====
@@ -225,7 +225,7 @@ function renderRound() {
   const r = ROUNDS[idx];
   step = 1; mistakes = 0;
   $('card').className = 'card ' + r.who;
-  $('whoImg').src = r.who === 'teddy' ? 'assets/teddy.png' : 'assets/doll.png';
+  $('whoImg').src = r.who === 'teddy' ? '../assets/teddy.png' : '../assets/doll.png';
   $('whoImg').alt = NAMES[r.who];
   $('stepLabel').textContent = 'Step 1';
   $('q').innerHTML = 'Which food do you hear?';
