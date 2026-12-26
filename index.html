@@ -100,9 +100,10 @@
   .task-main{flex:1;min-width:0}
   .task-top{display:flex;align-items:flex-start;gap:8px}
   .task-text{flex:1;font-size:clamp(15px,1.4vw,24px);font-weight:900;line-height:1.25;word-break:break-word}
-  .task-count{flex:0 0 auto;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c1) 18%,#fff);font-weight:900;font-size:clamp(12px,1vw,16px)}
+  .task-count{flex:0 0 auto;padding:3px 10px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:color-mix(in srgb,var(--c1) 18%,#fff);color:#241a4a;font-weight:900;font-size:clamp(12px,1vw,16px);transition:transform .14s}
+  .task-count:hover{transform:translateY(-2px) scale(1.05)}
   .task.all-done .task-count{background:linear-gradient(120deg,#ffe066,#ffb703);color:#5a3b00}
-  .open-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:clamp(5px,.8vh,9px) clamp(12px,1.2vw,20px);border-radius:999px;text-decoration:none;color:#fff;font-weight:900;font-size:clamp(12px,1.1vw,18px);background:linear-gradient(120deg,var(--c1),var(--c2));box-shadow:0 6px 12px -5px var(--glow),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s}
+  .open-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:clamp(5px,.8vh,9px) clamp(12px,1.2vw,20px);border-radius:999px;border:0;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(12px,1.1vw,18px);background:linear-gradient(120deg,var(--c1),var(--c2));box-shadow:0 6px 12px -5px var(--glow),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s}
   .open-btn:hover{transform:translateY(-2px)}
   .x-btn{flex:0 0 auto;width:clamp(26px,2.2vw,34px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:rgba(36,26,74,.08);color:#7a72a8;font-size:clamp(12px,1.1vw,16px);transition:background .18s,transform .18s}
   .x-btn:hover{background:rgba(229,56,59,.2);color:#c1121f;transform:scale(1.1)}
@@ -112,6 +113,29 @@
   .chip:active{transform:scale(.93)}
   .chip.on{background:linear-gradient(120deg,#16b364,#a8e34d);border-color:transparent;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
   .chip.on::before{content:"✓ "}
+
+  /* ---------- name page (who is playing) ---------- */
+  #pick{align-items:center;justify-content:center;overflow-y:auto;padding:clamp(12px,2.4vh,30px)}
+  .pick-wrap{width:min(900px,100%);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+  .pick-head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);flex-wrap:wrap}
+  .pick-title{flex:1;min-width:0;color:#fff;font-weight:900;font-size:clamp(16px,1.7vw,26px);line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .pick-ask{margin:0;text-align:center;color:#ffe9c7;font-weight:900;font-size:clamp(15px,1.5vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(130px,15vw,210px),1fr));gap:clamp(10px,1.2vw,18px)}
+  .name-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(90px,16vh,150px);border:3px solid color-mix(in srgb,var(--c1) 45%,#fff);border-radius:clamp(16px,1.6vw,26px);background:#fff;color:#241a4a;cursor:pointer;font-family:inherit;padding:clamp(14px,2vh,26px) clamp(10px,1.2vw,18px);font-weight:900;font-size:clamp(18px,2vw,32px);line-height:1.1;word-break:break-word;box-shadow:0 14px 24px -16px rgba(0,0,0,.7),inset 0 -6px 0 rgba(0,0,0,.06);transition:transform .16s cubic-bezier(.2,1.4,.4,1),box-shadow .16s}
+  .name-btn:hover{transform:translateY(-3px) scale(1.03)}
+  .name-btn:active{transform:scale(.96)}
+  .name-btn.on{border-color:transparent;background:linear-gradient(150deg,#16b364,#a8e34d);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .name-btn.picked{border-color:transparent;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .name-btn .tick{position:absolute;top:6px;right:10px;font-size:clamp(14px,1.3vw,20px)}
+  .pick-note{margin:0;text-align:center;color:rgba(255,255,255,.6);font-weight:800;font-size:clamp(12px,1.05vw,16px)}
+  .pick-foot{display:flex;justify-content:center;padding-top:2px}
+  .ghost-btn{border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-family:inherit;font-weight:900;padding:clamp(8px,1.1vh,12px) clamp(16px,1.6vw,26px);border-radius:999px;font-size:clamp(13px,1.2vw,19px);backdrop-filter:blur(10px);transition:transform .16s,background .2s}
+  .ghost-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+  .task{cursor:pointer}
+  @media (max-width:640px){
+    .pick-grid{grid-template-columns:repeat(2,1fr)}
+    .pick-head{align-items:flex-start}
+  }
   .empty-note{margin:auto;text-align:center;color:#7a72a8;font-weight:900;font-size:clamp(15px,1.3vw,22px);line-height:1.5}
   .empty-note span{display:block;font-size:2.4em}
 
@@ -186,6 +210,21 @@
   </div>
 </section>
 
+<section id="pick" class="view">
+  <div class="pick-wrap">
+    <div class="pick-head">
+      <button id="pick-back" class="home-btn display" type="button">← <span>Back</span></button>
+      <div class="pick-title" id="pick-task"></div>
+    </div>
+    <p class="pick-ask" id="pick-ask">Tap your name to start 👇</p>
+    <div class="pick-grid" id="pick-grid"></div>
+    <p class="pick-note">Your teacher can see who has finished ✓</p>
+    <div class="pick-foot" id="pick-foot">
+      <button id="pick-skip" class="ghost-btn" type="button">▶ Open without a name</button>
+    </div>
+  </div>
+</section>
+
 <script>
 const STORAGE_KEY='kg-classroom-homework-v1';
 const CLASSES=[
@@ -237,7 +276,7 @@ function load(){
   return base;
 }
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
-let state=load(), currentClass=null;
+let state=load(), currentClass=null, pickTask=null, pickMode='play';
 
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -313,22 +352,67 @@ function renderClass(){
 
   $('#tasks').innerHTML=d.tasks.length?d.tasks.map(t=>{
     const k=c.students.filter(z=>t.done[z]).length,all=k===n;
-    return `<div class="task${all?' all-done':''}">
+    return `<div class="task${all?' all-done':''}" data-open="${t.id}">
       <div class="task-ico">📝</div>
       <div class="task-main">
         <div class="task-top">
           <div class="task-text">${esc(t.text)}</div>
-          <span class="task-count">${all?'🏆 ':''}${k}/${n}</span>
+          <button class="task-count" type="button" data-manage="${t.id}" title="Tap to change who has done it">${all?'🏆 ':''}${k}/${n}</button>
           <button class="x-btn" type="button" data-del="${t.id}" title="Delete this homework">✕</button>
         </div>
-        ${safeLink(t.link)?`<a class="open-btn" href="${esc(safeLink(t.link))}" target="_blank" rel="noopener">▶ Open activity</a>`:''}
-        <div class="chips">${c.students.map(z=>`<button type="button" class="chip${t.done[z]?' on':''}" data-task="${t.id}" data-student="${esc(z)}">${esc(z)}</button>`).join('')}</div>
+        ${safeLink(t.link)?`<button class="open-btn" type="button" data-open-btn="${t.id}">▶ Open activity</button>`:`<button class="open-btn" type="button" data-open-btn="${t.id}">✋ Who is doing it?</button>`}
       </div></div>`}).join('')
     :`<div class="empty-note"><span>🚀</span>No homework yet!<br>Type the first task below and press Add.</div>`;
 
   $('#reset-all-btn').disabled=!d.tasks.length;
   $('#copy-btn').disabled=!d.tasks.length;
 }
+
+/* ---------- name page: who is playing ---------- */
+function openPick(taskId,mode){
+  const t=state[currentClass]&&state[currentClass].tasks.find(z=>z.id===taskId);if(!t)return;
+  pickTask=taskId;pickMode=mode==='manage'?'manage':'play';
+  const c=cls(currentClass),root=$('#pick');
+  root.style.setProperty('--c1',c.c1);root.style.setProperty('--c2',c.c2);root.style.setProperty('--glow',c.glow);
+  $('#pick-task').textContent=t.text;
+  $('#pick-ask').textContent=pickMode==='manage'?'Tap a name to change who has done it ✓':'Tap your name to start 👇';
+  const skip=$('#pick-skip');
+  skip.textContent=pickMode==='manage'?'✓ Done':'▶ Open without a name';
+  skip.style.display=(pickMode==='manage'||safeLink(t.link))?'':'none';
+  renderPick();show('pick');
+}
+function renderPick(){
+  const c=cls(currentClass),t=state[currentClass].tasks.find(z=>z.id===pickTask);if(!t)return;
+  $('#pick-grid').innerHTML=c.students.map(s=>
+    `<button type="button" class="name-btn${t.done[s]?' on':''}" data-name="${esc(s)}">${esc(s)}${t.done[s]?'<span class="tick">✓</span>':''}</button>`).join('');
+}
+$('#pick-grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-name]');if(!b)return;
+  const s=b.dataset.name,c=cls(currentClass),t=state[currentClass].tasks.find(z=>z.id===pickTask);if(!t)return;
+  const x=e.clientX||innerWidth/2, y=e.clientY||innerHeight/2;
+  if(pickMode==='manage'){
+    if(t.done[s])delete t.done[s];else t.done[s]=true;
+    save();renderPick();renderClass();
+    if(t.done[s])burst(x,y,[c.c1,c.c2,'#ffe066','#fff'],18);
+    return;
+  }
+  // student mode: their tap is the record, then the activity opens
+  t.done[s]=true;save();renderClass();
+  b.classList.add('picked');b.classList.remove('on');
+  b.innerHTML=esc(s)+'<span class="tick">✓</span>';
+  burst(x,y,[c.c1,c.c2,'#ffe066','#fff','#7ee8fa'],28);
+  if(c.students.every(z=>t.done[z]))burst(innerWidth/2,innerHeight/3,[c.c1,c.c2,'#ffe066','#fff','#7ee8fa'],70);
+  const link=safeLink(t.link);
+  toast(link?`${s} — let's go! 🚀`:`${s} is marked done ✓`);
+  if(link)setTimeout(()=>location.href=link,750);
+  else setTimeout(()=>show('classroom'),950);
+});
+$('#pick-back').addEventListener('click',()=>show('classroom'));
+$('#pick-skip').addEventListener('click',()=>{
+  const t=state[currentClass]&&state[currentClass].tasks.find(z=>z.id===pickTask);
+  if(pickMode==='manage'||!t||!safeLink(t.link)){show('classroom');return}
+  location.href=safeLink(t.link);
+});
 
 /* ---------- actions ---------- */
 function addTask(){
@@ -364,18 +448,27 @@ function copyText(text){
 /* ---------- events ---------- */
 $('#class-grid').addEventListener('click',e=>{const c=e.target.closest('.class-card');if(c)openClass(c.dataset.class)});
 $('#home-btn').addEventListener('click',()=>show('dashboard'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentClass&&document.activeElement.tagName!=='INPUT')show('dashboard')});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||document.activeElement.tagName==='INPUT')return;
+  if($('#pick').classList.contains('active')){show('classroom');return}
+  if(currentClass)show('dashboard');
+});
 $('#due-input').addEventListener('change',e=>{state[currentClass].due=e.target.value;save();renderClass()});
 $('#add-btn').addEventListener('click',addTask);
 $('#link-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 $('#task-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 $('#tasks').addEventListener('click',e=>{
-  const chip=e.target.closest('[data-task]');
-  if(chip){toggle(chip.dataset.task,chip.dataset.student,e.clientX,e.clientY);return}
   const del=e.target.closest('[data-del]');
-  if(del&&confirm('Delete this homework?')){
-    state[currentClass].tasks=state[currentClass].tasks.filter(t=>t.id!==del.dataset.del);save();renderClass();
+  if(del){
+    if(confirm('Delete this homework?')){
+      state[currentClass].tasks=state[currentClass].tasks.filter(t=>t.id!==del.dataset.del);save();renderClass();
+    }
+    return;
   }
+  const manage=e.target.closest('[data-manage]');
+  if(manage){openPick(manage.dataset.manage,'manage');return}
+  const open=e.target.closest('[data-open-btn]')||e.target.closest('[data-open]');
+  if(open){openPick(open.dataset.openBtn||open.dataset.open,'play')}
 });
 $('#reset-all-btn').addEventListener('click',()=>{
   if(!confirm(`Remove ALL homework for ${currentClass} class?`))return;
