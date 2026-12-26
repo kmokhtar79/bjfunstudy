@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Listen and circle – Teddy or Doll</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+  :root{
+    --sky:#dff3ff; --grass:#bfe8a3;
+    --teddy:#c9762e; --teddy-bg:#ffe9c7;
+    --doll:#8a5fc0; --doll-bg:#f1e6ff;
+    --ok:#3cb371; --bad:#ef6a5a; --ink:#3b2f2f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0;}
+  body{
+    font-family:"Baloo 2","Nunito","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 55%,var(--grass) 55%,var(--grass) 100%);
+    min-height:100%; display:flex; justify-content:center;
+  }
+  .app{width:100%; max-width:820px; padding:16px; display:flex; flex-direction:column; min-height:100vh;}
+  .screen{display:none; flex-direction:column; flex:1;}
+  .screen.active{display:flex;}
+  h1{font-size:clamp(24px,4.2vw,38px); line-height:1.1; margin:8px 0 4px; text-align:center; font-weight:800;}
+  h1 .t{color:var(--teddy);} h1 .d{color:var(--doll);}
+  .sub{text-align:center; font-size:clamp(15px,2.4vw,20px); margin:2px 0 12px; opacity:.85;}
+  .scene{width:100%; border-radius:22px; display:block; box-shadow:0 8px 24px rgba(0,0,0,.12); border:5px solid #fff;}
+  .btnrow{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px;}
+  .bigbtn{padding:14px 34px; font:inherit; font-weight:800; font-size:20px; color:#fff; border:none; border-radius:999px; cursor:pointer;
+    box-shadow:0 6px 0 rgba(0,0,0,.18), 0 10px 20px rgba(0,0,0,.12); transition:transform .08s;}
+  .bigbtn:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.18);}
+  .bigbtn.orange{background:linear-gradient(180deg,#ffb347,#ff8c2b); box-shadow:0 6px 0 #d96d16, 0 10px 20px rgba(0,0,0,.12);}
+  .bigbtn.purple{background:linear-gradient(180deg,#a77fe0,#8a5fc0); box-shadow:0 6px 0 #6b479b, 0 10px 20px rgba(0,0,0,.12);}
+  .homebar{display:flex; justify-content:flex-start; margin-bottom:4px;}
+  .homebtn{background:#fff; border:none; border-radius:999px; padding:8px 18px; font:inherit; font-weight:800; font-size:16px; color:var(--ink); cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,.12); transition:transform .1s;}
+  .homebtn:hover{transform:translateY(-2px);} .homebtn:active{transform:translateY(2px);}
+  .hint{text-align:center; font-size:14px; margin:14px 0 0; opacity:.75;}
+
+  /* game */
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;}
+  .dots{display:flex; gap:6px; flex-wrap:wrap;}
+  .dot{width:14px; height:14px; border-radius:50%; background:#ffffffaa; border:2px solid #fff;}
+  .dot.now{background:#ffb347;} .dot.ok{background:var(--ok);} .dot.bad{background:var(--bad);}
+  .pill{background:#fff; border-radius:999px; padding:6px 16px; font-weight:800; font-size:16px; box-shadow:0 3px 8px rgba(0,0,0,.08); border:none; font-family:inherit; cursor:pointer; color:var(--ink);}
+  .pill:active{transform:translateY(2px);}
+
+  .card{background:#fff; border-radius:26px; padding:18px 16px 20px; box-shadow:0 8px 22px rgba(0,0,0,.12); text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center;}
+  .card.teddy{border-top:14px solid var(--teddy);} .card.doll{border-top:14px solid var(--doll);}
+  .who{display:flex; align-items:center; justify-content:center; gap:14px;}
+  .who img{width:clamp(86px,16vw,120px); height:auto; filter:drop-shadow(0 4px 6px rgba(0,0,0,.15));}
+  .who .q{font-size:clamp(20px,3.6vw,30px); font-weight:800; line-height:1.2; text-align:left;}
+  .who .q small{display:block; font-size:.55em; opacity:.7; font-weight:600;}
+  .food{font-size:clamp(70px,14vw,110px); line-height:1; margin:6px 0 2px; filter:drop-shadow(0 6px 8px rgba(0,0,0,.15)); animation:bounce 2.2s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .foodname{font-size:clamp(18px,3vw,24px); font-weight:800; margin-bottom:14px;}
+  .pick{display:flex; justify-content:center; gap:22px;}
+  .mark{position:relative; width:clamp(110px,26vw,150px); height:clamp(96px,22vw,130px); border-radius:24px; border:6px solid #fff; cursor:pointer; font:inherit; font-weight:800;
+    background:#f7f7f7; box-shadow:0 6px 14px rgba(0,0,0,.12); transition:transform .1s;}
+  .mark:hover:not(:disabled){transform:translateY(-3px);}
+  .mark .sym{font-size:clamp(44px,9vw,64px); line-height:1; display:block;}
+  .mark .lbl{font-size:clamp(13px,2.2vw,16px); display:block; margin-top:2px;}
+  .mark.heart{background:#ffe3ea;} .mark.heart .sym{color:#e8445a;}
+  .mark.cross{background:#eceff4;} .mark.cross .sym{color:#4a5a78;}
+  .mark:disabled{cursor:default;}
+  .mark.wrong{animation:shake .4s; border-color:var(--bad);}
+  .mark.dim{opacity:.4;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-10px);}50%{transform:translateX(10px);}75%{transform:translateX(-6px);}}
+  .mark svg{position:absolute; left:-14px; top:-14px; width:calc(100% + 28px); height:calc(100% + 28px); pointer-events:none; overflow:visible;}
+  .mark svg ellipse{fill:none; stroke:#2f7de1; stroke-width:7; stroke-linecap:round; opacity:.9;
+    stroke-dasharray:520; stroke-dashoffset:520; transform:rotate(-8deg); transform-origin:center;}
+  .mark.circled svg ellipse{animation:draw .7s ease-out forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .feedback{min-height:48px; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; font-weight:800; font-size:clamp(17px,2.8vw,22px); opacity:0; transition:opacity .2s; flex-wrap:wrap; text-align:center;}
+  .feedback.show{opacity:1;} .feedback.ok{color:var(--ok);} .feedback.bad{color:var(--bad);}
+  .bubble{display:inline-block; background:#fff; border:3px solid #eee; border-radius:16px; padding:4px 12px; font-weight:600; font-size:.9em;}
+  .next{visibility:hidden; margin:10px auto 0; padding:10px 36px; font:inherit; font-weight:800; font-size:20px; color:#fff; background:var(--doll); border:none; border-radius:999px; cursor:pointer; box-shadow:0 5px 0 #6b479b;}
+  .next.show{visibility:visible; animation:pop .25s;}
+  .next:active{transform:translateY(3px); box-shadow:0 2px 0 #6b479b;}
+  .next.teddy{background:var(--teddy); box-shadow:0 5px 0 #9a5518;} .next.teddy:active{box-shadow:0 2px 0 #9a5518;}
+  @keyframes pop{from{transform:scale(.7);}to{transform:scale(1);}}
+  .row{display:flex; justify-content:center; gap:10px; margin-top:14px;}
+
+  .result{align-items:center; justify-content:center; text-align:center;}
+  .bigstars{font-size:56px; letter-spacing:6px; margin:10px 0;}
+  .score{font-size:clamp(28px,5vw,44px); font-weight:800; margin:6px 0;}
+  .msg{font-size:20px; margin:6px 0 18px; max-width:480px;}
+  .result img{width:min(34%,170px);}
+  .confetti{position:fixed; top:-20px; font-size:22px; animation:fall linear forwards; pointer-events:none; z-index:9;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:.2;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="homebar"><button class="homebtn" id="btnHome" type="button">🏠 Back to homework</button></div>
+
+  <!-- ===== Start ===== -->
+  <section id="start" class="screen active">
+    <h1>Listen and <span style="color:#2f7de1">circle</span> ❤ or ❌</h1>
+    <p class="sub">Teddy and Doll are talking about food. What do they like?</p>
+    <img class="scene" src="assets/scene.jpg" alt="Teddy and Doll at a picnic">
+    <div class="btnrow">
+      <button class="bigbtn purple" id="btnListenAll">🎧 Listen to the dialogue</button>
+      <button class="bigbtn orange" id="btnStart">▶ Play</button>
+    </div>
+    <p class="hint">Listen to the dialogue first. Then listen again and circle ❤ or ❌.</p>
+  </section>
+
+  <!-- ===== Game ===== -->
+  <section id="game" class="screen">
+    <div class="topbar">
+      <div class="dots" id="dots"></div>
+      <button class="pill" id="btnDialogue">🎧 Dialogue</button>
+      <div class="pill" id="score">⭐ 0</div>
+    </div>
+    <div class="card" id="card">
+      <div class="who">
+        <img id="whoImg" src="assets/teddy.png" alt="">
+        <div class="q" id="whoQ">Does Teddy like…?</div>
+      </div>
+      <div class="food" id="food">🥕</div>
+      <div class="foodname" id="foodName">carrots?</div>
+      <div class="pick">
+        <button class="mark heart" id="pickHeart" data-like="yes">
+          <span class="sym">❤</span><span class="lbl">I like</span>
+          <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="46" ry="42"/></svg>
+        </button>
+        <button class="mark cross" id="pickCross" data-like="no">
+          <span class="sym">❌</span><span class="lbl">I don't like</span>
+          <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="46" ry="42"/></svg>
+        </button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next" id="btnNext">Next ▶</button>
+    </div>
+    <div class="row">
+      <button class="pill" id="btnHint">🔊 Listen to the line</button>
+    </div>
+  </section>
+
+  <!-- ===== Result ===== -->
+  <section id="result" class="screen result">
+    <h1><span class="t">Teddy</span> and <span class="d">Doll</span></h1>
+    <div class="bigstars" id="bigstars"></div>
+    <div class="score" id="finalScore"></div>
+    <p class="msg" id="finalMsg"></p>
+    <div>
+      <img src="assets/teddy.png" alt="Teddy">
+      <img src="assets/doll.png" alt="Doll">
+    </div>
+    <div>
+      <button class="bigbtn orange" id="btnAgain">↻ Play again</button>
+    </div>
+  </section>
+
+</div>
+
+<audio id="audio" src="assets/Pg063_6.10.mp3" preload="auto"></audio>
+
+<script>
+// ===== Items from Pupil's Book Class Audio 6.10 (Unit 6, p. 63, exercise 2) =====
+const DIALOGUE_START = 12.0;   // dialogue begins after the instructions
+const ITEMS = [
+  { who:'doll',  food:'carrots', emoji:'🥕', like:true,  start:65.9,  end:73.8,  line:"There are a lot of carrots. Good, I like carrots." },
+  { who:'teddy', food:'bananas', emoji:'🍌', like:true,  start:87.6,  end:91.0,  line:"Great! I like bananas." },
+  { who:'doll',  food:'apples',  emoji:'🍎', like:true,  start:31.0,  end:38.6,  line:"Apples. They're my favourite fruit. I love apples." },
+  { who:'teddy', food:'carrots', emoji:'🥕', like:false, start:75.2,  end:78.4,  line:"I don't like carrots." },
+  { who:'doll',  food:'bananas', emoji:'🍌', like:false, start:95.2,  end:101.9, line:"No, I don't like bananas." }
+];
+const NAMES = { teddy:'Teddy', doll:'Doll' };
+
+// The homework page is the site root, opened straight into Jupiter's homework list
+// (the class deep link), so the button lands on this class, not the class picker.
+const HOMEWORK_URL = '../../index.html?class=Jupiter';
+
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+let idx = 0, score = 0, answered = false, unlocked = false, stopAt = 0;
+
+// ----- tiny sound effects -----
+let ctx;
+function tone(freq, dur, type, when = 0) {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime + when);
+    g.gain.linearRampToValueAtTime(0.18, ctx.currentTime + when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + when + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime + when); o.stop(ctx.currentTime + when + dur + 0.05);
+  } catch (e) {}
+}
+const sfxOk  = () => { tone(660, .18, 'sine'); tone(880, .25, 'sine', .12); tone(1320, .3, 'sine', .24); };
+const sfxBad = () => { tone(220, .25, 'triangle'); tone(180, .3, 'triangle', .12); };
+
+function unlock() { if (unlocked) return; unlocked = true; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) {} }
+
+// ----- audio -----
+function playRange(start, end) {
+  stopAt = end;
+  const go = () => { audio.currentTime = start; audio.play().catch(() => {}); };
+  if (audio.readyState >= 2) go(); else { audio.load(); audio.addEventListener('loadedmetadata', go, { once: true }); }
+}
+const playLine = () => { const r = ITEMS[idx]; playRange(r.start, r.end); };
+const playDialogue = () => playRange(DIALOGUE_START, 0);
+audio.addEventListener('timeupdate', () => { if (stopAt && audio.currentTime >= stopAt) { audio.pause(); stopAt = 0; } });
+audio.addEventListener('ended', () => { stopAt = 0; });
+
+// ----- back to the homework page -----
+$('btnHome').addEventListener('click', () => {
+  audio.pause();
+  // Always go to the homework page – never back to the class page.
+  location.href = HOMEWORK_URL;
+});
+
+// ----- screens -----
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); }
+
+function renderDots() {
+  $('dots').innerHTML = ITEMS.map((_, i) => `<div class="dot ${i === idx ? 'now' : ''}" id="dot${i}"></div>`).join('');
+}
+
+function renderRound() {
+  answered = false;
+  const r = ITEMS[idx];
+  $('card').className = 'card ' + r.who;
+  $('whoImg').src = r.who === 'teddy' ? 'assets/teddy.png' : 'assets/doll.png';
+  $('whoImg').alt = NAMES[r.who];
+  $('whoQ').innerHTML = 'Does <b style="color:var(--' + r.who + ')">' + NAMES[r.who] + '</b> like…';
+  $('food').textContent = r.emoji;
+  $('foodName').textContent = r.food + '?';
+  $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
+  $('btnNext').className = 'next ' + r.who;
+  ['pickHeart', 'pickCross'].forEach(id => { const b = $(id); b.disabled = false; b.classList.remove('circled', 'wrong', 'dim'); b.style.animation = 'none'; });
+  renderDots();
+  playLine();
+}
+
+$('btnStart').addEventListener('click', () => { unlock(); show('game'); renderRound(); });
+$('btnListenAll').addEventListener('click', () => { unlock(); playDialogue(); });
+$('btnDialogue').addEventListener('click', () => { unlock(); playDialogue(); });
+$('btnHint').addEventListener('click', () => { unlock(); playLine(); });
+
+['pickHeart', 'pickCross'].forEach(id => $(id).addEventListener('click', e => answer(e.currentTarget.dataset.like === 'yes')));
+
+function answer(likesIt) {
+  if (answered) return;
+  answered = true;
+  const r = ITEMS[idx];
+  const chosen = likesIt ? $('pickHeart') : $('pickCross');
+  const other = likesIt ? $('pickCross') : $('pickHeart');
+  const correctBtn = r.like ? $('pickHeart') : $('pickCross');
+  $('pickHeart').disabled = true; $('pickCross').disabled = true;
+  correctBtn.classList.add('circled');
+  const whoTag = '<b style="color:var(--' + r.who + ')">' + NAMES[r.who] + '</b>';
+  if (likesIt === r.like) {
+    score++;
+    other.classList.add('dim');
+    $('dot' + idx).className = 'dot ok';
+    $('score').textContent = '⭐ ' + score;
+    $('feedback').className = 'feedback ok show';
+    $('feedback').innerHTML = '🎉 Yes! ' + whoTag + ' ' + (r.like ? 'likes' : "doesn't like") + ' ' + r.food + '! <span class="bubble">“' + r.line + '”</span>';
+    sfxOk(); confetti(14);
+  } else {
+    chosen.classList.add('wrong');
+    $('dot' + idx).className = 'dot bad';
+    $('feedback').className = 'feedback bad show';
+    $('feedback').innerHTML = '🤗 Oops! ' + whoTag + ' ' + (r.like ? 'likes' : "doesn't like") + ' ' + r.food + '. <span class="bubble">“' + r.line + '”</span>';
+    sfxBad();
+  }
+  $('btnNext').textContent = idx === ITEMS.length - 1 ? 'Finish ✨' : 'Next ▶';
+  $('btnNext').classList.add('show');
+}
+
+$('btnNext').addEventListener('click', () => { idx++; if (idx >= ITEMS.length) { finish(); return; } renderRound(); });
+
+function finish() {
+  const n = ITEMS.length;
+  $('finalScore').textContent = score + ' / ' + n;
+  const stars = Math.round(score / n * 3);
+  $('bigstars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('finalMsg').textContent = score === n ? 'Perfect! You know what Teddy and Doll like!' :
+    score >= 4 ? 'Great job! You know what Teddy and Doll like!' : 'Good try! Listen again and have another go!';
+  show('result');
+  if (score >= 4) { sfxOk(); confetti(30); }
+}
+
+$('btnAgain').addEventListener('click', () => { idx = 0; score = 0; $('score').textContent = '⭐ 0'; show('game'); renderRound(); });
+
+function confetti(n) {
+  const emojis = ['🎉','⭐','🍎','🍌','🥕','✨','💜'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'confetti'; s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+    s.style.animationDelay = (Math.random() * .5) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+}
+</script>
+</body>
+</html>
