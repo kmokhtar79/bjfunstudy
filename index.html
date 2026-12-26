@@ -221,9 +221,9 @@ function load(){
     });
     const seeded=new Set(p&&Array.isArray(p._seededIds)?p._seededIds:(p&&p._seeded?['teddy-doll-u6']:[]));
     const SEEDS=[
-      {id:'teddy-doll-u6',text:'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)',link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/listen_and_circle.html'},
-      {id:'picnic-u6',text:"Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)",link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/picnic_listen_and_choose.html'},
-      {id:'who-says-u6',text:'Who says it? Teddy or Doll (Unit 6, p. 63)',link:'https://kmokhtar79.github.io/bjfunstudy/jupiter/unit6/teddy_or_doll.html'}
+      {id:'teddy-doll-u6',text:'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)',link:'https://bjfunstudy.app/jupiter/unit6/listen_and_circle.html'},
+      {id:'picnic-u6',text:"Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)",link:'https://bjfunstudy.app/jupiter/unit6/picnic_listen_and_choose.html'},
+      {id:'who-says-u6',text:'Who says it? Teddy or Doll (Unit 6, p. 63)',link:'https://bjfunstudy.app/jupiter/unit6/teddy_or_doll.html'}
     ];
     // keep the built-in homework pointing at the current web addresses
     SEEDS.forEach(t=>{const old=base.Jupiter.tasks.find(z=>z.id===t.id);if(old)old.link=t.link});
