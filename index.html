@@ -229,6 +229,10 @@ function load(){
     SEEDS.forEach(t=>{const old=base.Jupiter.tasks.find(z=>z.id===t.id);if(old)old.link=t.link});
     SEEDS.forEach(t=>{if(!seeded.has(t.id)){if(!base.Jupiter.tasks.some(z=>z.id===t.id||(z.text===t.text&&z.link===t.link)))base.Jupiter.tasks.push({...t,done:{}});seeded.add(t.id)}});
     base._seededIds=[...seeded];
+    if(p&&p._seedCleared)base._seedCleared=true;   // a deliberate Reset All stays empty
+    // Safety net: an empty Jupiter list (accidental reset, cleared browser data) gets the
+    // built-in Unit 6 homework back.
+    if(!base.Jupiter.tasks.length&&!base._seedCleared)base.Jupiter.tasks=SEEDS.map(s=>({...s,complete:false,done:{}}));
   }catch(e){}
   return base;
 }
@@ -375,12 +379,21 @@ $('#tasks').addEventListener('click',e=>{
 });
 $('#reset-all-btn').addEventListener('click',()=>{
   if(!confirm(`Remove ALL homework for ${currentClass} class?`))return;
-  state[currentClass].tasks=[];save();renderClass();
+  state[currentClass].tasks=[];
+  if(currentClass==='Jupiter')state._seedCleared=true;
+  save();renderClass();
 });
 $('#copy-btn').addEventListener('click',()=>copyText(parentMessage()).then(ok=>toast(ok?'Copied! Paste it to the parents 📋':'Could not copy — try again')));
 
 save();
 renderDashboard();
+// Deep link: a game's "Back to homework" button opens this page as .../index.html?class=Jupiter
+(() => {
+  const q=(new URLSearchParams(location.search).get('class')||location.hash.replace('#','')).trim();
+  if(!q) return;
+  const hit=CLASSES.find(c=>c.name.toLowerCase()===q.toLowerCase());
+  if(hit) openClass(hit.name);
+})();
 </script>
 </body>
 </html>
