@@ -185,9 +185,9 @@ const FOODS = [
 const NAMES = { teddy:'Teddy', doll:'Doll' };
 const DIALOGUE_START = 12.0;
 
-// The homework page is index.html in this same folder, so the button always lands there
-// (not on whatever page you happened to arrive from). Use a full web address if it ever moves.
-const HOMEWORK_URL = 'index.html';
+// The homework page is the site root, opened straight into Jupiter's homework list
+// (the class deep link), so the button lands on this class, not the class picker.
+const HOMEWORK_URL = '../../index.html?class=Jupiter';
 const $ = id => document.getElementById(id);
 const audio = $('audio');
 let idx = 0, score = 0, step = 1, mistakes = 0, unlocked = false, stopAt = 0;
