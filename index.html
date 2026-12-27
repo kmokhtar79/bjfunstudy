@@ -38,7 +38,7 @@
   .dash-head p{margin:6px 0 0;color:#cfcbee;font-size:clamp(14px,1.25vw,20px);font-weight:800}
   .dash-foot{color:#8f8ab8;font-size:clamp(12px,1vw,16px);font-weight:800}
 
-  .class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,34px);width:100%;max-width:1600px;height:min(62vh,720px)}
+  .class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,34px);width:100%;max-width:1600px;height:min(54vh,640px)}
   .class-card{
     position:relative;border:0;padding:clamp(12px,2vh,26px) clamp(10px,1.4vw,22px);cursor:pointer;overflow:hidden;
     border-radius:clamp(24px,2.4vw,38px);display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -158,6 +158,69 @@
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:100;padding:10px 22px;border-radius:999px;background:#fff;color:#241a4a;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.3s;pointer-events:none}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ============ PHONICS (section on the classes page) ============ */
+  .phonics-bar{
+    width:100%;max-width:1600px;display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);text-align:left;
+    border:0;cursor:pointer;font-family:inherit;color:#fff;border-radius:clamp(20px,2vw,32px);
+    padding:clamp(11px,1.8vh,22px) clamp(14px,1.9vw,30px);
+    background:linear-gradient(110deg,#6d28d9,#4338ca 38%,#0e7490 70%,#15803d);
+    box-shadow:0 20px 40px -16px rgba(109,40,217,.7),inset 0 -6px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.32);
+    transition:transform .22s cubic-bezier(.2,.9,.3,1.4),filter .22s;
+    animation:cardIn .55s cubic-bezier(.2,.9,.3,1.25) both .28s;
+  }
+  .phonics-bar:hover{transform:translateY(-6px) scale(1.012);filter:saturate(1.12)}
+  .phonics-bar:active{transform:translateY(-1px) scale(.995)}
+  .pb-ico{flex:0 0 auto;width:clamp(42px,4.2vw,68px);aspect-ratio:1;border-radius:clamp(12px,1.1vw,20px);display:grid;place-items:center;
+    font-size:clamp(21px,2.3vw,36px);background:linear-gradient(160deg,#fff,rgba(255,255,255,.72));
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 8px 16px -8px rgba(0,0,0,.55)}
+  .pb-text{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .pb-title{font-weight:800;font-size:clamp(20px,2.2vw,34px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .pb-sub{font-weight:900;font-size:clamp(11px,1.02vw,16px);opacity:.92;line-height:1.2}
+  .pb-tags{margin-left:auto;display:flex;gap:clamp(5px,.6vw,10px);flex-wrap:wrap;justify-content:flex-end}
+  .pb-tag{padding:clamp(3px,.5vh,6px) clamp(8px,.9vw,14px);border-radius:999px;background:rgba(255,255,255,.2);
+    font-weight:900;font-size:clamp(10px,.94vw,14px);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .pb-go{flex:0 0 auto;font-size:clamp(18px,1.7vw,26px);opacity:.85}
+
+  #phonics,#phonics-set{padding:clamp(12px,2.6vh,36px) clamp(16px,3.2vw,60px);gap:clamp(10px,1.9vh,22px);align-items:center;overflow-y:auto;justify-content:safe center}
+  .ph-head{width:100%;max-width:1400px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,22px)}
+  .ph-title{text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .ph-title h2{margin:0;font-weight:800;font-size:clamp(24px,2.9vw,48px);line-height:1;text-shadow:0 4px 18px rgba(139,92,246,.55)}
+  .ph-title p{margin:0;color:#cfcbee;font-weight:900;font-size:clamp(11px,1.1vw,17px)}
+  .ph-right{justify-self:end;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ph-grid{width:100%;max-width:1400px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);align-content:center}
+  .ph-card{position:relative;overflow:hidden;border:0;cursor:pointer;font-family:inherit;color:#fff;text-align:left;
+    display:flex;flex-direction:column;gap:clamp(5px,.9vh,11px);padding:clamp(12px,1.7vh,20px) clamp(12px,1.3vw,20px);
+    border-radius:clamp(20px,2vw,30px);background:linear-gradient(160deg,var(--p1),var(--p2));
+    box-shadow:0 22px 44px -18px var(--pg),inset 0 -8px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);
+    transition:transform .24s cubic-bezier(.2,.9,.3,1.4),filter .24s;
+    animation:cardIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+  .ph-card:hover{transform:translateY(-10px) scale(1.03);filter:saturate(1.1)}
+  .ph-card:active{transform:translateY(-2px) scale(.98)}
+  .ph-card::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent);pointer-events:none}
+  .ph-ico{position:relative;font-size:clamp(28px,2.8vw,46px);line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.32))}
+  .ph-name{position:relative;font-weight:800;font-size:clamp(19px,2vw,32px);line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .ph-desc{position:relative;font-weight:900;font-size:clamp(11px,.98vw,15px);opacity:.94}
+  .ph-samples{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .ph-sample{padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.24);font-weight:900;font-size:clamp(10px,.92vw,14px)}
+  .ph-count{position:relative;margin-top:auto;padding-top:6px;font-weight:900;font-size:clamp(10px,.94vw,15px);opacity:.9}
+
+  .set-grid{width:100%;max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(90px,9.5vw,142px),1fr));gap:clamp(8px,1vw,15px);align-content:start}
+  .tile{position:relative;border:0;cursor:pointer;font-family:inherit;color:#241a4a;text-align:center;
+    background:linear-gradient(180deg,#fff,#f4f0ff);border-radius:clamp(14px,1.4vw,22px);
+    padding:clamp(8px,1.1vh,14px) clamp(6px,1vw,12px);display:flex;flex-direction:column;align-items:center;gap:3px;
+    box-shadow:0 12px 22px -14px rgba(0,0,0,.8),inset 0 -5px 0 rgba(0,0,0,.06);
+    transition:transform .16s cubic-bezier(.2,1.4,.4,1),box-shadow .16s}
+  .tile:hover{transform:translateY(-3px) scale(1.04)}
+  .tile:active{transform:scale(.96)}
+  .tile b{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(18px,1.9vw,29px);line-height:1;color:#4c1d95}
+  .tile em{font-style:normal;font-weight:900;font-size:clamp(10px,.92vw,14px);opacity:.6;line-height:1.15}
+  .tile.linked{box-shadow:0 12px 22px -14px rgba(0,0,0,.8),inset 0 -5px 0 rgba(0,0,0,.06),0 0 0 3px #16b364}
+  .tile .dot{position:absolute;top:5px;right:7px;font-size:12px;opacity:.85}
+  .ghost-btn.on{background:linear-gradient(120deg,#16b364,#a8e34d);border-color:transparent;color:#fff}
+
+  @media (max-width:1180px){
+    .ph-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (max-width:900px){
     body{overflow:auto}
     .view{position:relative;min-height:100%}
@@ -166,6 +229,12 @@
     .cr-right{justify-content:center}
     .hw-body{grid-template-columns:1fr}
     .panel{min-height:420px}
+    .pb-tags{display:none}
+    .ph-head{grid-template-columns:1fr;justify-items:center}
+    .ph-right{justify-self:center}
+    .ph-title p{padding:0 6px}
+    #phonics,#phonics-set{min-height:100%;padding:clamp(12px,2.4vh,26px) clamp(12px,4vw,24px) clamp(20px,4vh,40px)}
+    .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 </style>
 </head>
@@ -180,7 +249,46 @@
     <p>Choose your class and give out today's homework!</p>
   </header>
   <div id="class-grid" class="class-grid"></div>
+  <button id="phonics-bar" class="phonics-bar" type="button">
+    <span class="pb-ico" aria-hidden="true">🔤</span>
+    <span class="pb-text">
+      <span class="pb-title display">Phonics</span>
+      <span class="pb-sub">Letter sounds, vowels, vowel pairs and blends — one tap away</span>
+    </span>
+    <span class="pb-tags" aria-hidden="true">
+      <span class="pb-tag">Alphabets</span>
+      <span class="pb-tag">Short Vowels</span>
+      <span class="pb-tag">Long Vowels</span>
+      <span class="pb-tag">Vowel Pairs</span>
+      <span class="pb-tag">Blends</span>
+    </span>
+    <span class="pb-go" aria-hidden="true">›</span>
+  </button>
   <footer class="dash-foot">Tap a class card to open its homework board · Everything is saved automatically</footer>
+</section>
+
+<section id="phonics" class="view">
+  <header class="ph-head">
+    <div><button id="ph-back" class="home-btn display" type="button">🏠 <span>Classes</span></button></div>
+    <div class="ph-title">
+      <h2 class="display">🔤 Phonics</h2>
+      <p>Start with letter sounds, then short and long vowels, vowel pairs and blends</p>
+    </div>
+    <div class="ph-right"></div>
+  </header>
+  <div id="ph-grid" class="ph-grid"></div>
+</section>
+
+<section id="phonics-set" class="view">
+  <header class="ph-head">
+    <div><button id="set-back" class="home-btn display" type="button">← <span>Phonics</span></button></div>
+    <div class="ph-title">
+      <h2 id="set-title" class="display">Alphabets</h2>
+      <p id="set-desc"></p>
+    </div>
+    <div class="ph-right"><button id="set-edit" class="ghost-btn display" type="button">⚙ Edit pages</button></div>
+  </header>
+  <div id="set-grid" class="set-grid"></div>
 </section>
 
 <section id="classroom" class="view">
@@ -445,13 +553,114 @@ function copyText(text){
   return Promise.resolve(fallback());
 }
 
+/* ---------- phonics ---------- */
+const PH_LETTERS=[['Aa','apple'],['Bb','bee'],['Cc','cat'],['Dd','dog'],['Ee','egg'],['Ff','fan'],['Gg','goat'],['Hh','hat'],
+  ['Ii','igloo'],['Jj','jam'],['Kk','king'],['Ll','lion'],['Mm','monkey'],['Nn','nose'],['Oo','otter'],['Pp','panda'],
+  ['Qq','queen'],['Rr','run'],['Ss','socks'],['Tt','tiger'],['Uu','up'],['Vv','van'],['Ww','wolf'],['Xx','box'],
+  ['Yy','yo-yo'],['Zz','zebra']];
+const PH_SETS=[
+  {id:'alphabet',name:'Alphabets',icon:'🔤',desc:'Say the letter name, then its sound',
+   c1:'#7c3aed',c2:'#c4b5fd',glow:'rgba(124,58,237,.55)',items:PH_LETTERS},
+  {id:'short',name:'Short Vowels',icon:'🍎',desc:'a e i o u — the short sounds',
+   c1:'#ff4d5e',c2:'#ff9a44',glow:'rgba(255,77,94,.55)',
+   items:[['a','apple'],['e','egg'],['i','igloo'],['o','octopus'],['u','umbrella']]},
+  {id:'long',name:'Long Vowels',icon:'🦋',desc:'Magic e — the vowel says its name',
+   c1:'#2f7cf6',c2:'#38d6f0',glow:'rgba(47,124,246,.55)',
+   items:[['a_e','cake'],['e_e','these'],['i_e','bike'],['o_e','bone'],['u_e','cube']]},
+  {id:'pairs',name:'Vowel Pairs',icon:'🌈',desc:'Two vowels walking together',
+   c1:'#16b364',c2:'#a8e34d',glow:'rgba(22,179,100,.55)',
+   items:[['ai','rain'],['ay','play'],['ea','sea'],['ee','tree'],['ie','pie'],['oa','boat'],['oo','moon'],
+          ['ou','cloud'],['ow','cow'],['oi','coin'],['oy','boy'],['au','sauce'],['aw','saw'],['ew','new']]},
+  {id:'blends',name:'Blends',icon:'🚀',desc:'Two consonants, both sounds heard',
+   c1:'#fb8b24',c2:'#f7c948',glow:'rgba(251,139,36,.55)',
+   items:[['bl','blue'],['cl','clock'],['fl','flag'],['gl','glue'],['pl','plane'],['sl','sleep'],['br','bread'],
+          ['cr','crab'],['dr','drum'],['fr','frog'],['gr','grass'],['pr','prize'],['tr','tree'],['sc','scarf'],
+          ['sk','skip'],['sm','smile'],['sn','snake'],['sp','spoon'],['st','star'],['sw','swim'],['tw','twin']]}
+].map(s=>({...s,items:s.items.map(x=>Array.isArray(x)?{label:x[0],word:x[1]}:x)}));
+
+const PH_KEY='kg-phonics-links-v1';
+let phLinks={};
+try{const p=JSON.parse(localStorage.getItem(PH_KEY)||'{}');if(p&&typeof p==='object')phLinks=p}catch(e){}
+const phSave=()=>{try{localStorage.setItem(PH_KEY,JSON.stringify(phLinks))}catch(e){}};
+const phKey=(set,label)=>set+'|'+label;
+const phSet=id=>PH_SETS.find(s=>s.id===id);
+// pages that ship with the site: every alphabet letter already has its own game
+const phDefault=(set,label)=>{
+  if(set!=='alphabet'||!label)return '';
+  const ch=String(label).charAt(0).toLowerCase();
+  if(!/^[a-z]$/.test(ch))return '';
+  return 'phonics/alphabet/letter_'+ch+'.html';
+};
+const phLinkOf=(set,label)=>safeLink(phLinks[phKey(set,label)]||'')||phDefault(set,label);
+let phEdit=false, phCurrent=null;
+
+function renderPhonics(){
+  $('#ph-grid').innerHTML=PH_SETS.map((s,i)=>{
+    const linked=s.items.filter(it=>phLinkOf(s.id,it.label)).length;
+    const samples=s.items.slice(0,5).map(it=>`<span class="ph-sample">${esc(it.label)}</span>`).join('')
+      +(s.items.length>5?`<span class="ph-sample">+${s.items.length-5}</span>`:'');
+    return `<button class="ph-card" type="button" data-phset="${s.id}"
+        style="--p1:${s.c1};--p2:${s.c2};--pg:${s.glow};animation-delay:${(i*.06).toFixed(2)}s">
+      <span class="ph-ico" aria-hidden="true">${s.icon}</span>
+      <span class="ph-name display">${esc(s.name)}</span>
+      <span class="ph-desc">${esc(s.desc)}</span>
+      <span class="ph-samples">${samples}</span>
+      <span class="ph-count">${s.items.length} ${s.items.length===1?'sound':'sounds'}${linked?` · ${linked} page${linked>1?'s':''}`:''}</span>
+    </button>`}).join('');
+}
+function openPhonics(){renderPhonics();show('phonics')}
+function openPhSet(id){
+  const s=phSet(id);if(!s)return;
+  phCurrent=id;phEdit=false;
+  $('#set-title').textContent=s.name;
+  $('#set-desc').textContent=s.desc;
+  const root=$('#phonics-set');
+  root.style.setProperty('--c1',s.c1);root.style.setProperty('--c2',s.c2);root.style.setProperty('--glow',s.glow);
+  renderPhSet();show('phonics-set');
+}
+function renderPhSet(){
+  const s=phSet(phCurrent);if(!s)return;
+  $('#set-grid').innerHTML=s.items.map(it=>{
+    const link=phLinkOf(s.id,it.label);
+    return `<button class="tile${link?' linked':''}" type="button" data-phitem="${esc(it.label)}">
+      ${phEdit?`<span class="dot" aria-hidden="true">${link?'✎':'＋'}</span>`:''}
+      <b>${esc(it.label)}</b><em>${esc(it.word||'')}</em></button>`}).join('');
+  const btn=$('#set-edit');
+  btn.textContent=phEdit?'✓ Done':'⚙ Edit pages';
+  btn.classList.toggle('on',phEdit);
+  btn.title=phEdit?'Tap a card to add or change its page':'Put a page or a game behind each sound';
+}
+$('#phonics-bar').addEventListener('click',openPhonics);
+$('#ph-back').addEventListener('click',()=>show('dashboard'));
+$('#set-back').addEventListener('click',openPhonics);
+$('#ph-grid').addEventListener('click',e=>{const b=e.target.closest('[data-phset]');if(b)openPhSet(b.dataset.phset)});
+$('#set-edit').addEventListener('click',()=>{phEdit=!phEdit;renderPhSet()});
+$('#set-grid').addEventListener('click',e=>{
+  const t=e.target.closest('[data-phitem]');if(!t)return;
+  const s=phSet(phCurrent),label=t.dataset.phitem,k=phKey(s.id,label);
+  const item=s.items.find(i=>i.label===label)||{};
+  if(phEdit){
+    const cur=phLinks[k]||phDefault(s.id,label);
+    const v=prompt(`Page link for “${label}”${item.word?' ('+item.word+')':''}\n\nPaste a web address or a file name. Leave it empty to remove the page.`,cur);
+    if(v===null)return;
+    const clean=safeLink(v);
+    if(clean)phLinks[k]=clean;else delete phLinks[k];
+    phSave();renderPhSet();toast(clean?`Page added for ${label} ✓`:`Page removed for ${label}`);
+    return;
+  }
+  const link=phLinkOf(s.id,label);
+  if(link){location.href=link;return}
+  toast(`No page for “${label}” yet — tap ⚙ Edit pages to add one`);
+});
+
 /* ---------- events ---------- */
 $('#class-grid').addEventListener('click',e=>{const c=e.target.closest('.class-card');if(c)openClass(c.dataset.class)});
 $('#home-btn').addEventListener('click',()=>show('dashboard'));
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||document.activeElement.tagName==='INPUT')return;
   if($('#pick').classList.contains('active')){show('classroom');return}
-  if(currentClass)show('dashboard');
+  if($('#phonics-set').classList.contains('active')){openPhonics();return}
+  if($('#phonics').classList.contains('active')||currentClass)show('dashboard');
 });
 $('#due-input').addEventListener('change',e=>{state[currentClass].due=e.target.value;save();renderClass()});
 $('#add-btn').addEventListener('click',addTask);
@@ -481,11 +690,16 @@ $('#copy-btn').addEventListener('click',()=>copyText(parentMessage()).then(ok=>t
 save();
 renderDashboard();
 // Deep link: a game's "Back to homework" button opens this page as .../index.html?class=Jupiter
+// A phonics page returns to its own list with .../index.html?phonics=alphabet
 (() => {
-  const q=(new URLSearchParams(location.search).get('class')||location.hash.replace('#','')).trim();
-  if(!q) return;
-  const hit=CLASSES.find(c=>c.name.toLowerCase()===q.toLowerCase());
-  if(hit) openClass(hit.name);
+  const params=new URLSearchParams(location.search);
+  const q=(params.get('class')||location.hash.replace('#','')).trim();
+  if(q){
+    const hit=CLASSES.find(c=>c.name.toLowerCase()===q.toLowerCase());
+    if(hit){openClass(hit.name);return}
+  }
+  const phq=(params.get('phonics')||'').trim();
+  if(phq&&phSet(phq))openPhSet(phq);
 })();
 </script>
 </body>
