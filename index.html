@@ -3,703 +3,3284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classroom Homework</title>
+<title>Fun Study — Homework &amp; Phonics Studio</title>
+<meta name="description" content="A warm, friendly Fun Study homework board and phonics practice studio designed for students ages 6 to 10.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0NiIgaGVpZ2h0PSIxNDY2IiB2aWV3Qm94PSIwIDAgMTQ0NiAxNDY2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTExNyAyNTBINDU3QzM0Mi42NzcgMjUwIDI1MCAzNDIuNjc3IDI1MCA0NTdWODQ5SDk2OVY5OTlIMjUwVjE0NjZIMFY0NTdDMCAyMDQuNjA2IDIwNC42MDYgOC41Njg4OWUtMDYgNDU3IDBIMTExN1YyNTBaTTE0NDYgMTAwOUMxNDQ2IDEyNjAuNDEgMTI0Mi45OSAxNDY0LjQgOTkxLjk1NSAxNDY1Ljk5TDk4OSAxNDY2SDMzMFYxMjE2SDk4OUMxMTAzLjMyIDEyMTYgMTE5NiAxMTIzLjMyIDExOTYgMTAwOVY2MjhINDY0VjQ3OEgxMTk2VjMwOUgxMTk3VjBIMTQ0NlYxMDA5WiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzUzNjhfNykiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl81MzY4XzciIHgxPSIxNDM5IiB5MT0iLTMuNDk5NzEiIHgyPSItMTg2LjExMiIgeTI9IjI3NS42NTMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzQ5QzI5NiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMjdFQ0EiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
-  body{
-    margin:0;overflow:hidden;color:#fff;
-    font-family:'Nunito','Segoe UI',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
-    background:
+  :root {
+    --bg-deep: #0a0f2b;
+    --bg-mid: #070b1e;
+    --bg-plum: #120a2e;
+    --glass: rgba(255, 255, 255, 0.11);
+    --glass-hover: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-border-soft: rgba(255, 255, 255, 0.14);
+    --ink-light: #ffffff;
+    --ink-lav: #cfcbee;
+    --ink-dim: #9b95c9;
+    --surface: rgba(255, 255, 255, 0.96);
+    --ink: #241a4a;
+    --ink-soft: #4e4772;
+    --ink-muted: #76709e;
+    --line: #e4def2;
+    --line-strong: #cfc6e6;
+    --success: #16b364;
+    --success-2: #a8e34d;
+    --success-soft: #e6f9ef;
+    --success-deep: #0e7a44;
+    --danger: #e5383b;
+    --danger-2: #ff5d6c;
+    --danger-soft: #ffe8eb;
+    --gold-1: #ffe066;
+    --gold-2: #ffb703;
+    --gold-ink: #5a3b00;
+    --copy-1: #2f7cf6;
+    --copy-2: #38d6f0;
+    --shadow-lg: 0 22px 46px -18px rgba(0, 0, 0, 0.62);
+    --shadow-md: 0 14px 28px -14px rgba(0, 0, 0, 0.48);
+    --shadow-sm: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 30px;
+    --font-display: 'Fredoka', 'Nunito', 'Rounded Mplus 1c', system-ui, sans-serif;
+    --font-body: 'Lexend', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink-light);
+    font-family: var(--font-body);
+    background-color: var(--bg-deep);
+    background-image:
       radial-gradient(1200px 800px at 15% -10%, #2a1b5e 0%, transparent 60%),
       radial-gradient(1000px 700px at 100% 110%, #143a6b 0%, transparent 60%),
-      linear-gradient(160deg,#0a0f2b 0%,#070b1e 50%,#120a2e 100%);
+      linear-gradient(160deg, #0a0f2b 0%, #070b1e 50%, #120a2e 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  button,input{font-family:inherit}
-  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .star{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3.4s infinite alternate}
-  @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.15)}}
-  #confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
-  .view{position:fixed;inset:0;display:none;flex-direction:column;z-index:1}
-  .view.active{display:flex}
-  .display{font-family:'Baloo 2','Comic Sans MS','Chalkboard SE','Arial Rounded MT Bold',cursive}
+
+  /* Twinkling starry sky backdrop from the original theme */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.7;
+    animation: twinkle 3.4s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.16; transform: scale(0.7); }
+    to { opacity: 0.92; transform: scale(1.18); }
+  }
+
+  button, input {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(126, 232, 250, 0.8);
+    outline-offset: 2px;
+  }
+
+  .display {
+    font-family: var(--font-display);
+  }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    pointer-events: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px clamp(16px, 3vw, 32px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border: 0;
+    background: transparent;
+    padding: 4px 6px 4px 0;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 14px;
+    transition: opacity 0.16s ease;
+  }
+
+  .brand:hover {
+    opacity: 0.9;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #6d28d9, #2f7cf6 55%, #38d6f0);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28), 0 0 22px rgba(56, 214, 240, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    flex: 0 0 auto;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .brand-sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-lav);
+    margin-top: 3px;
+    letter-spacing: 0.01em;
+    opacity: 0.86;
+  }
+
+  .today-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-sm);
+    white-space: nowrap;
+  }
+
+  .today-chip svg {
+    color: #7ee8fa;
+    flex: 0 0 auto;
+  }
+
+  /* ============ VIEWS ============ */
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3vw, 32px) 46px;
+  }
+
+  .view {
+    display: none;
+    animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ SHARED BUTTONS ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.14s ease, filter 0.16s ease, opacity 0.16s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+  }
+
+  .btn-back {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 18px -6px rgba(0, 0, 0, 0.45);
+    padding: 9px 17px;
+    font-size: 15px;
+  }
+
+  .btn-back:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-primary {
+    background: linear-gradient(125deg, var(--c-main, #2f7cf6), var(--c-accent, #38d6f0));
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 10px 20px -10px var(--c-glow, rgba(47, 124, 246, 0.55)), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  }
+
+  .btn-soft {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+    font-size: 15px;
+    padding: 9px 16px;
+  }
+
+  .btn-soft:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Match original bright blue Copy button on classroom board */
+  #copy-btn {
+    background: linear-gradient(120deg, var(--copy-1), var(--copy-2));
+    border: 0;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 0 #1b51ad, 0 10px 20px -10px rgba(47, 124, 246, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+
+  #copy-btn:hover:not(:disabled) {
+    background: linear-gradient(120deg, #3c86ff, #4be0f8);
+    filter: brightness(1.04);
+  }
+
+  .btn-soft.active-toggle {
+    background: linear-gradient(120deg, var(--success), #36cf7b);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 0 var(--success-deep), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+
+  .btn-soft.active-toggle:hover:not(:disabled) {
+    background: linear-gradient(120deg, #129c56, #2dbb6d);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+  }
+
+  .btn-soft.active-toggle:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--success-deep);
+  }
+
+  .btn-danger-ghost {
+    background: linear-gradient(120deg, rgba(255, 93, 108, 0.2), rgba(229, 56, 59, 0.24));
+    color: #ffd6da;
+    border: 1px solid rgba(255, 93, 108, 0.48);
+    font-size: 15px;
+    padding: 9px 15px;
+  }
+
+  .btn-danger-ghost:hover:not(:disabled) {
+    background: linear-gradient(120deg, var(--danger-2), var(--danger));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* Bright reset button on classroom header */
+  #reset-all-btn {
+    background: linear-gradient(120deg, var(--danger-2), var(--danger));
+    color: #fff;
+    border: 0;
+    box-shadow: 0 4px 0 #a31f22, 0 10px 20px -10px rgba(229, 56, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  #reset-all-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .btn-danger {
+    background: linear-gradient(120deg, var(--danger-2), var(--danger));
+    color: #fff;
+    box-shadow: 0 4px 0 #a31f22, inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
 
   /* ============ DASHBOARD ============ */
-  #dashboard{padding:clamp(16px,4vh,54px) clamp(20px,4vw,80px);align-items:center;justify-content:center;gap:clamp(10px,2.2vh,28px)}
-  .dash-head{text-align:center;line-height:1.1}
-  .dash-head h1{margin:0;font-weight:800;font-size:clamp(30px,4.4vw,64px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,22px)}
-  .dash-head .icon{font-size:1.1em;display:inline-block;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(255,255,255,.35))}
-  @keyframes bob{0%,100%{transform:translateY(2px) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
-  .title-grad{background:linear-gradient(92deg,#ffe066,#ff8fab 35%,#7ee8fa 68%,#c3f584);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .dash-head p{margin:6px 0 0;color:#cfcbee;font-size:clamp(14px,1.25vw,20px);font-weight:800}
-  .dash-foot{color:#8f8ab8;font-size:clamp(12px,1vw,16px);font-weight:800}
-
-  .class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,34px);width:100%;max-width:1600px;height:min(54vh,640px)}
-  .class-card{
-    position:relative;border:0;padding:clamp(12px,2vh,26px) clamp(10px,1.4vw,22px);cursor:pointer;overflow:hidden;
-    border-radius:clamp(24px,2.4vw,38px);display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(10px,1.8vh,22px);background:linear-gradient(160deg,var(--c1),var(--c2));
-    box-shadow:0 22px 44px -14px var(--glow),inset 0 -9px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.4);
-    color:#fff;transition:transform .24s cubic-bezier(.2,.9,.3,1.4),filter .24s;
-    animation:cardIn .55s cubic-bezier(.2,.9,.3,1.25) both;
+  #dashboard {
+    padding-top: clamp(24px, 4.5vh, 46px);
   }
-  .class-card:nth-child(2){animation-delay:.07s}.class-card:nth-child(3){animation-delay:.14s}.class-card:nth-child(4){animation-delay:.21s}
-  .class-card:hover{transform:translateY(-12px) scale(1.035);filter:saturate(1.12)}
-  .class-card:active{transform:translateY(-2px) scale(.98)}
-  @keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
-  .class-card::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);pointer-events:none}
-  .planet-wrap{position:relative;display:grid;place-items:center;padding:clamp(4px,1vh,12px) 0}
-  .planet{position:relative;width:clamp(96px,9.6vw,182px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 44px var(--glow),0 12px 22px rgba(0,0,0,.3);animation:float 5.5s ease-in-out infinite}
-  .planet .globe,.cr-planet .globe{position:absolute;inset:0;border-radius:50%;z-index:1;background:radial-gradient(circle at 30% 26%,#fff 0%,var(--c2) 16%,var(--c1) 56%,#2a0a3a 100%);box-shadow:inset -12px -14px 26px rgba(0,0,0,.38)}
-  .planet .ring,.cr-planet .ring{position:absolute;left:50%;top:50%;width:176%;height:48%;transform:translate(-50%,-50%) rotate(-22deg);border-radius:50%;border:clamp(3px,.3vw,5px) solid rgba(255,255,255,.7);box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 0 clamp(2px,.2vw,4px) rgba(255,255,255,.18);pointer-events:none}
-  .planet .ring::after,.cr-planet .ring::after{content:"";position:absolute;inset:26% 6%;border-radius:50%;border:clamp(1px,.12vw,2px) solid rgba(255,255,255,.45)}
-  .planet .ring.back,.cr-planet .ring.back{clip-path:inset(0 0 50% 0);z-index:0;filter:brightness(.7) blur(.4px)}
-  .planet .ring.front,.cr-planet .ring.front{clip-path:inset(50% 0 0 0);z-index:2}
-  .crater{position:absolute;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
-  .crater.c1{width:16%;height:16%;left:24%;top:56%}.crater.c2{width:10%;height:10%;left:56%;top:66%}.crater.c3{width:8%;height:8%;left:60%;top:38%}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .class-card h2{margin:0;font-weight:800;font-size:clamp(30px,2.9vw,56px);line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.18)}
-  .class-stats{display:flex;gap:clamp(6px,.7vw,12px);flex-wrap:wrap;justify-content:center}
-  .pill{display:inline-flex;align-items:center;gap:5px;padding:clamp(4px,.7vh,8px) clamp(8px,.9vw,15px);border-radius:999px;background:rgba(255,255,255,.24);backdrop-filter:blur(6px);font-size:clamp(13px,1.15vw,20px);font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
-  .class-due{font-size:clamp(12px,1vw,16px);font-weight:900;opacity:.95}
 
-  /* ============ CLASSROOM ============ */
-  #classroom{background:radial-gradient(1000px 620px at 10% -12%,color-mix(in srgb,var(--c1) 42%,transparent),transparent 64%),radial-gradient(900px 600px at 104% 112%,color-mix(in srgb,var(--c2) 34%,transparent),transparent 64%),#0a0f2b}
-  .cr-head{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,2vw,30px);padding:clamp(10px,1.8vh,20px) clamp(16px,3vw,50px) 0}
-  .home-btn{display:inline-flex;align-items:center;gap:8px;padding:clamp(10px,1.4vh,14px) clamp(16px,1.8vw,28px);border-radius:999px;border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:clamp(15px,1.3vw,23px);font-weight:800;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(0,0,0,.28);transition:transform .16s,background .2s}
-  .home-btn:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
-  .cr-center{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.8vh,10px);min-width:0}
-  .cr-title{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px)}
-  .cr-planet{position:relative;width:clamp(44px,4.2vw,68px);aspect-ratio:1;border-radius:50%;flex:0 0 auto;box-shadow:0 0 34px var(--glow);animation:float 5s ease-in-out infinite}
-  .cr-title h2{margin:0;font-weight:800;font-size:clamp(22px,2.4vw,42px);line-height:1;text-shadow:0 3px 14px var(--glow)}
-  .due-banner{display:inline-flex;align-items:center;gap:8px;padding:clamp(4px,.7vh,8px) clamp(14px,1.6vw,26px);border-radius:999px;background:linear-gradient(120deg,rgba(255,224,102,.98),rgba(255,183,3,.98));color:#5a3b00;font-weight:900;font-size:clamp(14px,1.25vw,21px);box-shadow:0 6px 18px -6px rgba(255,170,0,.75),inset 0 1px 0 rgba(255,255,255,.7);white-space:nowrap}
-  .due-banner input{border:0;background:rgba(255,255,255,.55);color:#5a3b00;font-weight:900;font-size:.92em;border-radius:999px;padding:3px 10px;cursor:pointer}
-  .cr-right{display:flex;align-items:center;gap:clamp(8px,1vw,16px);justify-self:end;flex-wrap:wrap;justify-content:flex-end}
-  .progress-badge{position:relative;display:inline-flex;align-items:center;gap:8px;padding:clamp(7px,1.1vh,12px) clamp(14px,1.5vw,26px);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);font-size:clamp(13px,1.15vw,19px);font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);white-space:nowrap}
-  .progress-badge .bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--c2),var(--c1));border-radius:0 4px 4px 0;transition:width .4s cubic-bezier(.2,.9,.3,1.2)}
-  .act-btn{border:0;cursor:pointer;color:#fff;white-space:nowrap;padding:clamp(8px,1.2vh,13px) clamp(14px,1.4vw,24px);border-radius:999px;font-size:clamp(14px,1.2vw,21px);font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(0,0,0,.28);transition:transform .16s,filter .2s}
-  .act-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
-  .act-btn:active{transform:scale(.96)}
-  .act-btn:disabled{opacity:.4;cursor:default;transform:none;filter:none}
-  .copy-btn{background:linear-gradient(120deg,#2f7cf6,#38d6f0)}
-  .reset-all-btn{background:linear-gradient(120deg,#ff5d6c,#e5383b)}
-
-  .hw-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr;max-width:1100px;width:100%;margin:0 auto;gap:clamp(12px,1.6vw,28px);padding:clamp(10px,1.6vh,22px) clamp(16px,3vw,60px) clamp(16px,2.6vh,34px)}
-  .panel{min-height:0;display:flex;flex-direction:column;color:#241a4a;border-radius:clamp(18px,2vw,30px);padding:clamp(12px,1.6vh,20px) clamp(14px,1.5vw,24px);background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:2px solid rgba(255,255,255,.7);box-shadow:0 22px 44px -18px rgba(0,0,0,.65),inset 0 -6px 0 var(--c1)}
-  .panel h3{margin:0 0 clamp(8px,1.2vh,14px);font-size:clamp(20px,1.9vw,32px);font-weight:800;line-height:1.1;display:flex;align-items:center;gap:8px}
-  .panel h3 small{margin-left:auto;font-family:'Nunito',sans-serif;font-size:.5em;font-weight:900;opacity:.55}
-  .scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);padding:2px 4px 6px 2px}
-
-  .task{display:flex;gap:clamp(10px,1.2vw,18px);align-items:flex-start;padding:clamp(10px,1.4vh,16px);border-radius:clamp(14px,1.4vw,22px);background:color-mix(in srgb,var(--c1) 7%,#fff);border:2px solid color-mix(in srgb,var(--c1) 22%,#fff)}
-  .task.all-done{border-color:#ffd76a;background:linear-gradient(120deg,#fff9e0,#fff);box-shadow:0 0 0 3px rgba(255,215,106,.4)}
-  .task-ico{flex:0 0 auto;width:clamp(44px,4vw,68px);aspect-ratio:1;border-radius:clamp(10px,1vw,16px);display:grid;place-items:center;font-size:clamp(24px,2.4vw,40px);background:linear-gradient(160deg,#fff,#f3eeff);box-shadow:0 8px 14px -8px rgba(0,0,0,.5),inset 0 -4px 0 rgba(0,0,0,.07)}
-  .task-main{flex:1;min-width:0}
-  .task-top{display:flex;align-items:flex-start;gap:8px}
-  .task-text{flex:1;font-size:clamp(15px,1.4vw,24px);font-weight:900;line-height:1.25;word-break:break-word}
-  .task-count{flex:0 0 auto;padding:3px 10px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:color-mix(in srgb,var(--c1) 18%,#fff);color:#241a4a;font-weight:900;font-size:clamp(12px,1vw,16px);transition:transform .14s}
-  .task-count:hover{transform:translateY(-2px) scale(1.05)}
-  .task.all-done .task-count{background:linear-gradient(120deg,#ffe066,#ffb703);color:#5a3b00}
-  .open-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:clamp(5px,.8vh,9px) clamp(12px,1.2vw,20px);border-radius:999px;border:0;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(12px,1.1vw,18px);background:linear-gradient(120deg,var(--c1),var(--c2));box-shadow:0 6px 12px -5px var(--glow),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s}
-  .open-btn:hover{transform:translateY(-2px)}
-  .x-btn{flex:0 0 auto;width:clamp(26px,2.2vw,34px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:rgba(36,26,74,.08);color:#7a72a8;font-size:clamp(12px,1.1vw,16px);transition:background .18s,transform .18s}
-  .x-btn:hover{background:rgba(229,56,59,.2);color:#c1121f;transform:scale(1.1)}
-  .chips{display:flex;flex-wrap:wrap;gap:clamp(5px,.5vw,9px);margin-top:clamp(8px,1vh,12px)}
-  .chip{border:2px solid color-mix(in srgb,var(--c1) 35%,#fff);background:#fff;color:#241a4a;cursor:pointer;padding:clamp(4px,.7vh,8px) clamp(10px,1vw,16px);border-radius:999px;font-weight:900;font-size:clamp(12px,1.1vw,18px);transition:transform .14s cubic-bezier(.2,1.4,.4,1),background .15s}
-  .chip:hover{transform:translateY(-2px) scale(1.05)}
-  .chip:active{transform:scale(.93)}
-  .chip.on{background:linear-gradient(120deg,#16b364,#a8e34d);border-color:transparent;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
-  .chip.on::before{content:"✓ "}
-
-  /* ---------- name page (who is playing) ---------- */
-  #pick{align-items:center;justify-content:center;overflow-y:auto;padding:clamp(12px,2.4vh,30px)}
-  .pick-wrap{width:min(900px,100%);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
-  .pick-head{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);flex-wrap:wrap}
-  .pick-title{flex:1;min-width:0;color:#fff;font-weight:900;font-size:clamp(16px,1.7vw,26px);line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-  .pick-ask{margin:0;text-align:center;color:#ffe9c7;font-weight:900;font-size:clamp(15px,1.5vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.45)}
-  .pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(130px,15vw,210px),1fr));gap:clamp(10px,1.2vw,18px)}
-  .name-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(90px,16vh,150px);border:3px solid color-mix(in srgb,var(--c1) 45%,#fff);border-radius:clamp(16px,1.6vw,26px);background:#fff;color:#241a4a;cursor:pointer;font-family:inherit;padding:clamp(14px,2vh,26px) clamp(10px,1.2vw,18px);font-weight:900;font-size:clamp(18px,2vw,32px);line-height:1.1;word-break:break-word;box-shadow:0 14px 24px -16px rgba(0,0,0,.7),inset 0 -6px 0 rgba(0,0,0,.06);transition:transform .16s cubic-bezier(.2,1.4,.4,1),box-shadow .16s}
-  .name-btn:hover{transform:translateY(-3px) scale(1.03)}
-  .name-btn:active{transform:scale(.96)}
-  .name-btn.on{border-color:transparent;background:linear-gradient(150deg,#16b364,#a8e34d);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-  .name-btn.picked{border-color:transparent;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-  .name-btn .tick{position:absolute;top:6px;right:10px;font-size:clamp(14px,1.3vw,20px)}
-  .pick-note{margin:0;text-align:center;color:rgba(255,255,255,.6);font-weight:800;font-size:clamp(12px,1.05vw,16px)}
-  .pick-foot{display:flex;justify-content:center;padding-top:2px}
-  .ghost-btn{border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-family:inherit;font-weight:900;padding:clamp(8px,1.1vh,12px) clamp(16px,1.6vw,26px);border-radius:999px;font-size:clamp(13px,1.2vw,19px);backdrop-filter:blur(10px);transition:transform .16s,background .2s}
-  .ghost-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
-  .task{cursor:pointer}
-  @media (max-width:640px){
-    .pick-grid{grid-template-columns:repeat(2,1fr)}
-    .pick-head{align-items:flex-start}
+  .dash-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(20px, 3vh, 30px);
   }
-  .empty-note{margin:auto;text-align:center;color:#7a72a8;font-weight:900;font-size:clamp(15px,1.3vw,22px);line-height:1.5}
-  .empty-note span{display:block;font-size:2.4em}
 
-  .add-form{flex:0 0 auto;margin-top:clamp(8px,1.2vh,14px);padding-top:clamp(8px,1.2vh,14px);border-top:2px dashed color-mix(in srgb,var(--c1) 30%,#fff)}
-  .add-row{display:flex;gap:clamp(6px,.8vw,12px);margin-top:clamp(7px,1vh,12px)}
-  .add-row input.link-in{flex:.55;font-size:clamp(12px,1vw,16px)}
-  .add-row input{flex:1;min-width:0;border:2px solid color-mix(in srgb,var(--c1) 35%,#fff);border-radius:999px;padding:clamp(9px,1.3vh,14px) clamp(14px,1.4vw,22px);font-size:clamp(14px,1.25vw,20px);font-weight:800;color:#241a4a;outline:none;background:#fff}
-  .add-row input:focus{border-color:var(--c1)}
-  .add-btn{border:0;cursor:pointer;color:#fff;padding:0 clamp(16px,1.8vw,30px);border-radius:999px;font-size:clamp(14px,1.25vw,20px);font-weight:800;background:linear-gradient(120deg,var(--c1),var(--c2));box-shadow:0 8px 16px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s}
-  .add-btn:hover{transform:translateY(-2px)}.add-btn:active{transform:scale(.94)}
-
-  .stu{padding:clamp(9px,1.2vh,14px) clamp(10px,1vw,16px);border-radius:clamp(12px,1.2vw,18px);background:color-mix(in srgb,var(--c1) 7%,#fff);border:2px solid color-mix(in srgb,var(--c1) 20%,#fff)}
-  .stu.full{border-color:#ffd76a;background:linear-gradient(120deg,#fff9e0,#fff)}
-  .stu-top{display:flex;align-items:center;gap:8px;font-size:clamp(16px,1.6vw,28px);font-weight:800}
-  .stu-top b{margin-left:auto;font-family:'Nunito',sans-serif;font-size:.62em;font-weight:900;opacity:.7}
-  .track{height:clamp(8px,1vh,12px);border-radius:99px;background:rgba(36,26,74,.1);margin-top:6px;overflow:hidden}
-  .track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width .4s cubic-bezier(.2,.9,.3,1.2)}
-  .stu.full .track i{background:linear-gradient(90deg,#ffe066,#ffb703)}
-
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:100;padding:10px 22px;border-radius:999px;background:#fff;color:#241a4a;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.3s;pointer-events:none}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* ============ PHONICS (section on the classes page) ============ */
-  .phonics-bar{
-    width:100%;max-width:1600px;display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);text-align:left;
-    border:0;cursor:pointer;font-family:inherit;color:#fff;border-radius:clamp(20px,2vw,32px);
-    padding:clamp(11px,1.8vh,22px) clamp(14px,1.9vw,30px);
-    background:linear-gradient(110deg,#6d28d9,#4338ca 38%,#0e7490 70%,#15803d);
-    box-shadow:0 20px 40px -16px rgba(109,40,217,.7),inset 0 -6px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.32);
-    transition:transform .22s cubic-bezier(.2,.9,.3,1.4),filter .22s;
-    animation:cardIn .55s cubic-bezier(.2,.9,.3,1.25) both .28s;
+  .dash-hero-copy {
+    max-width: 620px;
   }
-  .phonics-bar:hover{transform:translateY(-6px) scale(1.012);filter:saturate(1.12)}
-  .phonics-bar:active{transform:translateY(-1px) scale(.995)}
-  .pb-ico{flex:0 0 auto;width:clamp(42px,4.2vw,68px);aspect-ratio:1;border-radius:clamp(12px,1.1vw,20px);display:grid;place-items:center;
-    font-size:clamp(21px,2.3vw,36px);background:linear-gradient(160deg,#fff,rgba(255,255,255,.72));
-    box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 8px 16px -8px rgba(0,0,0,.55)}
-  .pb-text{min-width:0;display:flex;flex-direction:column;gap:5px}
-  .pb-title{font-weight:800;font-size:clamp(20px,2.2vw,34px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.16)}
-  .pb-sub{font-weight:900;font-size:clamp(11px,1.02vw,16px);opacity:.92;line-height:1.2}
-  .pb-tags{margin-left:auto;display:flex;gap:clamp(5px,.6vw,10px);flex-wrap:wrap;justify-content:flex-end}
-  .pb-tag{padding:clamp(3px,.5vh,6px) clamp(8px,.9vw,14px);border-radius:999px;background:rgba(255,255,255,.2);
-    font-weight:900;font-size:clamp(10px,.94vw,14px);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-  .pb-go{flex:0 0 auto;font-size:clamp(18px,1.7vw,26px);opacity:.85}
 
-  #phonics,#phonics-set{padding:clamp(12px,2.6vh,36px) clamp(16px,3.2vw,60px);gap:clamp(10px,1.9vh,22px);align-items:center;overflow-y:auto;justify-content:safe center}
-  .ph-head{width:100%;max-width:1400px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,22px)}
-  .ph-title{text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}
-  .ph-title h2{margin:0;font-weight:800;font-size:clamp(24px,2.9vw,48px);line-height:1;text-shadow:0 4px 18px rgba(139,92,246,.55)}
-  .ph-title p{margin:0;color:#cfcbee;font-weight:900;font-size:clamp(11px,1.1vw,17px)}
-  .ph-right{justify-self:end;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .ph-grid{width:100%;max-width:1400px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);align-content:center}
-  .ph-card{position:relative;overflow:hidden;border:0;cursor:pointer;font-family:inherit;color:#fff;text-align:left;
-    display:flex;flex-direction:column;gap:clamp(5px,.9vh,11px);padding:clamp(12px,1.7vh,20px) clamp(12px,1.3vw,20px);
-    border-radius:clamp(20px,2vw,30px);background:linear-gradient(160deg,var(--p1),var(--p2));
-    box-shadow:0 22px 44px -18px var(--pg),inset 0 -8px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);
-    transition:transform .24s cubic-bezier(.2,.9,.3,1.4),filter .24s;
-    animation:cardIn .5s cubic-bezier(.2,.9,.3,1.25) both}
-  .ph-card:hover{transform:translateY(-10px) scale(1.03);filter:saturate(1.1)}
-  .ph-card:active{transform:translateY(-2px) scale(.98)}
-  .ph-card::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent);pointer-events:none}
-  .ph-ico{position:relative;font-size:clamp(28px,2.8vw,46px);line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.32))}
-  .ph-name{position:relative;font-weight:800;font-size:clamp(19px,2vw,32px);line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.18)}
-  .ph-desc{position:relative;font-weight:900;font-size:clamp(11px,.98vw,15px);opacity:.94}
-  .ph-samples{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-  .ph-sample{padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.24);font-weight:900;font-size:clamp(10px,.92vw,14px)}
-  .ph-count{position:relative;margin-top:auto;padding-top:6px;font-weight:900;font-size:clamp(10px,.94vw,15px);opacity:.9}
-
-  .set-grid{width:100%;max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(90px,9.5vw,142px),1fr));gap:clamp(8px,1vw,15px);align-content:start}
-  .tile{position:relative;border:0;cursor:pointer;font-family:inherit;color:#241a4a;text-align:center;
-    background:linear-gradient(180deg,#fff,#f4f0ff);border-radius:clamp(14px,1.4vw,22px);
-    padding:clamp(8px,1.1vh,14px) clamp(6px,1vw,12px);display:flex;flex-direction:column;align-items:center;gap:3px;
-    box-shadow:0 12px 22px -14px rgba(0,0,0,.8),inset 0 -5px 0 rgba(0,0,0,.06);
-    transition:transform .16s cubic-bezier(.2,1.4,.4,1),box-shadow .16s}
-  .tile:hover{transform:translateY(-3px) scale(1.04)}
-  .tile:active{transform:scale(.96)}
-  .tile b{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(18px,1.9vw,29px);line-height:1;color:#4c1d95}
-  .tile em{font-style:normal;font-weight:900;font-size:clamp(10px,.92vw,14px);opacity:.6;line-height:1.15}
-  .tile.linked{box-shadow:0 12px 22px -14px rgba(0,0,0,.8),inset 0 -5px 0 rgba(0,0,0,.06),0 0 0 3px #16b364}
-  .tile .dot{position:absolute;top:5px;right:7px;font-size:12px;opacity:.85}
-  .ghost-btn.on{background:linear-gradient(120deg,#16b364,#a8e34d);border-color:transparent;color:#fff}
-
-  @media (max-width:1180px){
-    .ph-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    text-shadow: 0 4px 24px rgba(126, 232, 250, 0.2);
   }
-  @media (max-width:900px){
-    body{overflow:auto}
-    .view{position:relative;min-height:100%}
-    .class-grid{grid-template-columns:repeat(2,1fr);height:auto}
-    .cr-head{grid-template-columns:1fr;justify-items:center}
-    .cr-right{justify-content:center}
-    .hw-body{grid-template-columns:1fr}
-    .panel{min-height:420px}
-    .pb-tags{display:none}
-    .ph-head{grid-template-columns:1fr;justify-items:center}
-    .ph-right{justify-self:center}
-    .ph-title p{padding:0 6px}
-    #phonics,#phonics-set{min-height:100%;padding:clamp(12px,2.4vh,26px) clamp(12px,4vw,24px) clamp(20px,4vh,40px)}
-    .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .dash-hero p {
+    margin: 10px 0 0;
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.5;
+    color: var(--ink-lav);
+    font-weight: 400;
+  }
+
+  .dash-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-md);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-lav);
+  }
+
+  .dash-summary strong {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 4px;
+  }
+
+  .summary-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Class Cards Shelf */
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-dim);
+  }
+
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 22px);
+  }
+
+  .class-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    border: 0;
+    border-radius: var(--radius-xl);
+    padding: 20px 20px 18px;
+    color: #fff;
+    background: linear-gradient(160deg, var(--c-main), var(--c-accent));
+    box-shadow: 0 22px 44px -16px var(--c-glow), inset 0 -8px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.35), filter 0.22s ease, box-shadow 0.22s ease;
+    animation: cardRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .class-card::before {
+    content: "";
+    position: absolute;
+    inset: -38% -20% auto -20%;
+    height: 68%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.32), transparent);
+    pointer-events: none;
+  }
+
+  .class-card:nth-child(2) { animation-delay: 0.05s; }
+  .class-card:nth-child(3) { animation-delay: 0.1s; }
+  .class-card:nth-child(4) { animation-delay: 0.15s; }
+
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .class-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    filter: saturate(1.1);
+  }
+
+  .class-card:active {
+    transform: translateY(-1px) scale(0.985);
+  }
+
+  .cc-stage {
+    position: relative;
+    width: 100%;
+    height: 136px;
+    border-radius: 20px;
+    background: none;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    z-index: 1;
+  }
+
+  .cc-stage .planet-art {
+    width: 116px;
+    height: 116px;
+    transition: translate 0.32s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.32s cubic-bezier(0.22, 1, 0.36, 1), scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .class-card:hover .cc-stage .planet-art {
+    translate: 0 -4px;
+    rotate: -3deg;
+    scale: 1.06;
+  }
+
+  /* ---------- planets (kept from the first design) ---------- */
+  .planet-art {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 0 44px var(--glow), 0 12px 22px rgba(0, 0, 0, 0.3);
+    animation: float 5.5s ease-in-out infinite;
+  }
+
+  .planet-art .globe {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 1;
+    background: radial-gradient(circle at 30% 26%, #fff 0%, var(--p2) 16%, var(--p1) 56%, #2a0a3a 100%);
+    box-shadow: inset -12px -14px 26px rgba(0, 0, 0, 0.38);
+  }
+
+  .planet-art .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 176%;
+    height: 48%;
+    transform: translate(-50%, -50%) rotate(-22deg);
+    border-radius: 50%;
+    border: clamp(3px, 0.3vw, 5px) solid rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 0 0 clamp(2px, 0.2vw, 4px) rgba(255, 255, 255, 0.18);
+    pointer-events: none;
+  }
+
+  .planet-art .ring::after {
+    content: "";
+    position: absolute;
+    inset: 26% 6%;
+    border-radius: 50%;
+    border: clamp(1px, 0.12vw, 2px) solid rgba(255, 255, 255, 0.45);
+  }
+
+  .planet-art .ring.back {
+    clip-path: inset(0 0 50% 0);
+    z-index: 0;
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+
+  .planet-art .ring.back::after {
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+
+  .planet-art .ring.front {
+    clip-path: inset(50% 0 0 0);
+    z-index: 2;
+  }
+
+  .planet-art .crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.18);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .planet-art .crater.c1 { width: 16%; height: 16%; left: 24%; top: 56%; }
+  .planet-art .crater.c2 { width: 10%; height: 10%; left: 56%; top: 66%; }
+  .planet-art .crater.c3 { width: 8%; height: 8%; left: 60%; top: 38%; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+
+  .cc-title-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cc-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  .cc-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.26);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .class-card:hover .cc-arrow {
+    background: rgba(255, 255, 255, 0.38);
+    transform: translateX(3px);
+  }
+
+  .cc-meta {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .cc-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .cc-meter {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+  }
+
+  .cc-meter > i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cc-foot {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .cc-due-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+    opacity: 0.94;
+  }
+
+  .cc-due-badge.has-due {
+    color: var(--gold-ink);
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    text-shadow: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Phonics Studio Shelf Banner — original violet-indigo-teal-green gradient */
+  .phonics-shelf {
+    margin-top: clamp(22px, 3vh, 30px);
+    background: linear-gradient(110deg, #6d28d9, #4338ca 38%, #0e7490 70%, #15803d);
+    color: #fff;
+    border-radius: var(--radius-xl);
+    padding: clamp(20px, 2.8vw, 30px) clamp(20px, 3vw, 34px);
+    box-shadow: 0 22px 44px -16px rgba(109, 40, 217, 0.65), inset 0 -7px 0 rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 30px);
+    position: relative;
+    overflow: hidden;
+    animation: cardRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+
+  .phonics-shelf::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -90px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .block-stack {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wood-block {
+    width: 52px;
+    height: 58px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: #241a4a;
+    background: #fff;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+    user-select: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wood-block.b1 { transform: rotate(-7deg); background: linear-gradient(180deg, #fff6cc, #ffe066); }
+  .wood-block.b2 { transform: rotate(4deg) translateY(5px); background: linear-gradient(180deg, #e7fbf0, #9be8c1); }
+  .wood-block.b3 { transform: rotate(-3deg) translateY(-3px); background: linear-gradient(180deg, #ffe8ef, #ffb8cc); }
+
+  .phonics-shelf:hover .wood-block.b1 { transform: rotate(-11deg) translateY(-3px); }
+  .phonics-shelf:hover .wood-block.b2 { transform: rotate(7deg) translateY(2px); }
+  .phonics-shelf:hover .wood-block.b3 { transform: rotate(-1deg) translateY(-7px); }
+
+  .ps-body {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .ps-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  .ps-sub {
+    margin: 5px 0 12px;
+    font-size: clamp(13.5px, 1.2vw, 15.5px);
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .ps-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ps-pill {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: background-color 0.16s ease, transform 0.14s ease, color 0.16s ease;
+  }
+
+  .ps-pill:hover {
+    background: #fff;
+    color: #3b1d7a;
+    transform: translateY(-1px);
+  }
+
+  .ps-cta {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    color: var(--gold-ink);
+    box-shadow: 0 4px 0 #b87e00, 0 10px 22px -10px rgba(255, 183, 3, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    padding: 13px 22px;
+    font-size: 17px;
+  }
+
+  .ps-cta:hover {
+    filter: brightness(1.05);
+  }
+
+  .ps-cta:active {
+    box-shadow: 0 1px 0 #b87e00;
+  }
+
+  .dash-footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-dim);
+  }
+
+  /* ============ CLASSROOM BOARD ============ */
+  #classroom {
+    padding-top: 22px;
+  }
+
+  .view-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .class-banner {
+    background:
+      radial-gradient(600px 280px at 0% 0%, color-mix(in srgb, var(--c-main) 34%, transparent), transparent 68%),
+      radial-gradient(480px 260px at 100% 100%, color-mix(in srgb, var(--c-accent) 26%, transparent), transparent 68%),
+      rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(16px);
+    border-radius: var(--radius-xl);
+    padding: clamp(18px, 2.5vw, 26px) clamp(18px, 2.8vw, 30px);
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .cb-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .cb-planet {
+    width: 80px;
+    height: 80px;
+    border-radius: 22px;
+    background: none;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .cb-planet .planet-art {
+    width: 64px;
+    height: 64px;
+    animation-duration: 5s;
+  }
+
+  .cb-heading {
+    min-width: 0;
+  }
+
+  .cb-title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cb-heading h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #fff;
+    text-shadow: 0 3px 16px var(--c-glow);
+  }
+
+
+  .cb-roster {
+    margin-top: 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .roster-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .roster-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .cb-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  /* Original gold Due banner pill with single calendar icon */
+  .due-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    border: 0;
+    color: var(--gold-ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 6px 18px -6px rgba(255, 170, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: filter 0.16s ease, transform 0.14s ease;
+  }
+
+  .due-control:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+
+  .due-control:focus-within {
+    outline: 3px solid rgba(126, 232, 250, 0.85);
+    outline-offset: 2px;
+  }
+
+  .due-control input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .due-control #due-text {
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.58);
+    color: var(--gold-ink);
+  }
+
+  .cb-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-lav);
+  }
+
+  .cb-bar {
+    width: 124px;
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+  }
+
+  .cb-bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--c-accent), var(--c-main));
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Homework Section */
+  .hw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 4px 12px;
+    gap: 12px;
+  }
+
+  .hw-header h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .hw-count {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-lav);
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Crisp white readable homework cards against starry backdrop (just like original panel) */
+  .task-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(248, 246, 255, 0.95));
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    color: var(--ink);
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.65), inset 0 -5px 0 color-mix(in srgb, var(--c-main) 28%, #e4def2);
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  }
+
+  .task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 42px -18px rgba(0, 0, 0, 0.72), inset 0 -5px 0 var(--c-main);
+  }
+
+  .task-card.all-done {
+    background: linear-gradient(125deg, #fff9db, #ffffff 55%, #ebfbf2);
+    border-color: #ffd76a;
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6), inset 0 -5px 0 #f4be37, 0 0 0 3px rgba(255, 215, 106, 0.3);
+  }
+
+  .task-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--c-main) 14%, #fff);
+    color: var(--c-deep);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.06);
+    flex: 0 0 auto;
+  }
+
+  .task-card.all-done .task-icon-box {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .task-content {
+    min-width: 0;
+  }
+
+  .task-title {
+    margin: 0;
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .task-subrow {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .task-avatars {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .mini-stu {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px 3px 4px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid color-mix(in srgb, var(--c-main) 28%, #e4def2);
+    color: var(--ink-soft);
+    background: #fff;
+  }
+
+  .mini-stu.done {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--success), #3fd179);
+    color: #fff;
+  }
+
+  .mini-stu .av {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    background: #b9b1d4;
+    color: #fff;
+  }
+
+  .mini-stu.done .av {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .task-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .count-btn {
+    border: 0;
+    background: color-mix(in srgb, var(--c-main) 16%, #fff);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.14s ease, filter 0.16s ease;
+  }
+
+  .count-btn:hover {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  .task-card.all-done .count-btn {
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+    color: var(--gold-ink);
+  }
+
+  .task-action-btn {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+
+  .del-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(36, 26, 74, 0.08);
+    color: #7a72a8;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  }
+
+  .del-btn:hover {
+    background: rgba(229, 56, 59, 0.18);
+    color: #c1121f;
+    transform: scale(1.06);
+  }
+
+  /* Empty State */
+  .empty-state {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    padding: 46px 24px;
+    text-align: center;
+    color: var(--ink-lav);
+  }
+
+  .empty-state svg {
+    color: #ffe066;
+    margin-bottom: 12px;
+  }
+
+  .empty-state h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .empty-state p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--ink-lav);
+  }
+
+  /* Add Homework Composer */
+  .add-composer {
+    margin-top: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 243, 255, 0.95));
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    color: var(--ink);
+    box-shadow: var(--shadow-lg), inset 0 -5px 0 var(--c-main);
+  }
+
+  .add-composer-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .add-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .field {
+    width: 100%;
+    min-width: 0;
+    border: 2px solid color-mix(in srgb, var(--c-main, #7c3aed) 30%, #ded7f0);
+    border-radius: 14px;
+    padding: 12px 15px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .field::placeholder {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .field:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--c-main, #7c3aed);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-main, #7c3aed) 22%, transparent);
+  }
+
+  .add-submit {
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  /* ============ NAME PICKER ("WHO IS STARTING?") ============ */
+  #pick {
+    padding-top: 22px;
+  }
+
+  .pick-shell {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .pick-task-card {
+    margin: 18px 0 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(247, 244, 255, 0.95));
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-xl);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--ink);
+    box-shadow: var(--shadow-lg), inset 0 -5px 0 var(--c-main);
+  }
+
+  .pick-task-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--c-main) 14%, #fff);
+    color: var(--c-deep);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .pick-task-text {
+    margin: 0;
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .pick-prompt {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .pick-prompt h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .pick-prompt p {
+    margin: 6px 0 0;
+    font-size: 15.5px;
+    color: #ffe9c7;
+  }
+
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+  }
+
+  .name-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 170px;
+    padding: 22px 14px;
+    border-radius: var(--radius-xl);
+    border: 3px solid rgba(255, 255, 255, 0.88);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.72), inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .name-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    border-color: var(--c-accent);
+  }
+
+  .name-card:active {
+    transform: scale(0.96);
+  }
+
+  .name-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.16), 0 6px 14px -6px rgba(0, 0, 0, 0.32);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .name-card:hover .name-avatar {
+    transform: scale(1.08);
+  }
+
+  .name-label {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .name-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .name-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--success-deep);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+
+  .name-card.on {
+    background: linear-gradient(150deg, var(--success), #36cf7b);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 18px 34px -16px rgba(22, 179, 100, 0.65), inset 0 -6px 0 rgba(0, 0, 0, 0.16);
+  }
+
+  .name-card.on .name-label,
+  .name-card.on .name-status,
+  .name-card.picked .name-label,
+  .name-card.picked .name-status {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .name-card.on .name-check,
+  .name-card.picked .name-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .name-card.picked {
+    background: linear-gradient(150deg, var(--c-main), var(--c-accent));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 18px 38px -14px var(--c-glow), inset 0 -6px 0 rgba(0, 0, 0, 0.16);
+    transform: scale(1.03);
+  }
+
+  .pick-foot {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pick-note {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  /* ============ PHONICS LAB HUB ============ */
+  #phonics,
+  #phonics-set {
+    padding-top: 22px;
+  }
+
+  .page-intro {
+    text-align: center;
+    max-width: 660px;
+    margin: 6px auto 26px;
+  }
+
+  .page-intro h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #fff;
+    text-shadow: 0 4px 22px rgba(139, 92, 246, 0.5);
+  }
+
+  .page-intro p {
+    margin: 8px 0 0;
+    font-size: clamp(14.5px, 1.3vw, 17px);
+    color: var(--ink-lav);
+    line-height: 1.5;
+  }
+
+  .ph-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ph-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    border: 0;
+    border-radius: var(--radius-xl);
+    padding: 20px 18px 18px;
+    color: #fff;
+    background: linear-gradient(160deg, var(--p-main), var(--p-accent));
+    box-shadow: 0 22px 44px -18px var(--p-glow), inset 0 -7px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.35), filter 0.22s ease;
+    animation: cardRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ph-card::before {
+    content: "";
+    position: absolute;
+    inset: -38% -20% auto -20%;
+    height: 68%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.3), transparent);
+    pointer-events: none;
+  }
+
+  .ph-card:hover {
+    transform: translateY(-7px) scale(1.025);
+    filter: saturate(1.1);
+  }
+
+  .ph-card:active {
+    transform: translateY(-1px) scale(0.985);
+  }
+
+  .ph-badge {
+    position: relative;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--p-deep);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .ph-name {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #fff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  .ph-desc {
+    position: relative;
+    z-index: 1;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
+
+  .ph-samples {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .ph-sample {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(10, 15, 43, 0.24);
+    color: #fff;
+    backdrop-filter: blur(4px);
+  }
+
+  .ph-count {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.34);
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ph-linked-dot {
+    background: rgba(255, 255, 255, 0.24);
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  /* Phonics Set Detail */
+  .set-head-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background:
+      radial-gradient(600px 260px at 0% 0%, color-mix(in srgb, var(--p-main) 36%, transparent), transparent 68%),
+      rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(14px);
+    border-radius: var(--radius-xl);
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .set-head-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .set-head-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    background: linear-gradient(150deg, var(--p-main), var(--p-accent));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 0 28px var(--p-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    flex: 0 0 auto;
+  }
+
+  .set-head-banner h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 3px 14px var(--p-glow);
+  }
+
+  .set-head-banner p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: var(--ink-lav);
+  }
+
+  .set-hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .set-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 13px;
+  }
+
+  /* Crisp white sound flashcards against starry sky */
+  .tile-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 20px 10px 16px;
+    min-height: 112px;
+    background: linear-gradient(180deg, #ffffff, #f4f0ff);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.78), inset 0 -5px 0 rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .tile-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.85), inset 0 -5px 0 rgba(0, 0, 0, 0.08), 0 0 0 3px var(--p-accent);
+  }
+
+  .tile-card:active {
+    transform: scale(0.96);
+  }
+
+  .tile-card.linked {
+    box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.78), inset 0 -5px 0 rgba(0, 0, 0, 0.07), 0 0 0 3px var(--success);
+  }
+
+  .tile-card.edit-mode {
+    border-style: dashed;
+    border-color: var(--p-main);
+  }
+
+  .tile-label {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--p-deep);
+    letter-spacing: -0.01em;
+  }
+
+  .tile-word {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    line-height: 1.2;
+  }
+
+  .tile-link-flag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  .tile-edit-flag {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--p-main) 14%, #fff);
+    color: var(--p-deep);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tile-speak {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(36, 26, 74, 0.07);
+    color: var(--ink-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+
+  .tile-speak:hover {
+    background: color-mix(in srgb, var(--p-main) 16%, #fff);
+    color: var(--p-deep);
+    transform: scale(1.08);
+  }
+
+  .tile-card.speaking {
+    background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--p-main) 18%, #fff));
+    box-shadow: 0 0 0 3px var(--p-main), 0 14px 26px -14px var(--p-glow);
+  }
+
+  /* ============ MODALS ============ */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(7, 11, 30, 0.68);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.16s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    width: min(460px, 100%);
+    background: #ffffff;
+    border: 2px solid #ebe6f8;
+    border-radius: var(--radius-xl);
+    padding: 24px 24px 20px;
+    color: var(--ink);
+    box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.72);
+    animation: modalPop 0.2s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .modal h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .modal p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .modal .btn-soft {
+    background: #f2eefb;
+    border: 1.5px solid #d9d1ee;
+    color: var(--ink);
+    box-shadow: 0 3px 0 #d9d1ee;
+    backdrop-filter: none;
+  }
+
+  .modal .btn-soft:hover:not(:disabled) {
+    background: #e8e1f7;
+  }
+
+  .modal .btn-danger-ghost {
+    background: transparent;
+    color: #c1121f;
+    border: 1.5px solid rgba(229, 56, 59, 0.35);
+  }
+
+  .modal .btn-danger-ghost:hover:not(:disabled) {
+    background: var(--danger-soft);
+  }
+
+  .modal-field-wrap {
+    margin-top: 16px;
+  }
+
+  .modal-field-wrap label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .modal-default-note {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
+  .modal-actions {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .modal-actions .spacer {
+    margin-right: auto;
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    z-index: 130;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1080px) {
+    .class-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ph-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .phonics-shelf {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .block-stack {
+      display: none;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .task-card {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+    }
+    .task-controls {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+    .add-row {
+      grid-template-columns: 1fr;
+    }
+    .cb-right {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar {
+      padding-top: 14px;
+    }
+    .today-chip .chip-day-full {
+      display: none;
+    }
+    .dash-summary {
+      width: 100%;
+      justify-content: space-around;
+    }
+    .class-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .class-card {
+      padding: 14px;
+    }
+    .cc-stage {
+      height: 112px;
+      margin-bottom: 12px;
+    }
+    .cc-stage .planet-art {
+      width: 86px;
+      height: 86px;
+    }
+    .cc-name {
+      font-size: 22px;
+    }
+    .phonics-shelf {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .ps-cta {
+      width: 100%;
+    }
+    .ph-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .set-grid {
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 10px;
+    }
+    .pick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .name-card {
+      min-height: 144px;
+      padding: 16px 10px;
+    }
+    .name-avatar {
+      width: 56px;
+      height: 56px;
+      font-size: 24px;
+    }
+    .name-label {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .class-grid {
+      grid-template-columns: 1fr;
+    }
+    .cc-stage {
+      height: 118px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section id="dashboard" class="view active">
-  <header class="dash-head">
-    <h1 class="display"><span class="icon" aria-hidden="true">📚</span><span class="title-grad">Classroom Homework</span></h1>
-    <p>Choose your class and give out today's homework!</p>
-  </header>
-  <div id="class-grid" class="class-grid"></div>
-  <button id="phonics-bar" class="phonics-bar" type="button">
-    <span class="pb-ico" aria-hidden="true">🔤</span>
-    <span class="pb-text">
-      <span class="pb-title display">Phonics</span>
-      <span class="pb-sub">Letter sounds, vowels, vowel pairs and blends — one tap away</span>
+<header class="topbar">
+  <button id="brand-home" class="brand" type="button" aria-label="Go to Fun Study home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 19.5V5.5Z"/>
+        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 1 22 19.5V5.5Z"/>
+      </svg>
     </span>
-    <span class="pb-tags" aria-hidden="true">
-      <span class="pb-tag">Alphabets</span>
-      <span class="pb-tag">Short Vowels</span>
-      <span class="pb-tag">Long Vowels</span>
-      <span class="pb-tag">Vowel Pairs</span>
-      <span class="pb-tag">Blends</span>
+    <span>
+      <span class="brand-name">Fun Study</span>
+      <span class="brand-sub">Ages 6–10 · Homework &amp; Phonics</span>
     </span>
-    <span class="pb-go" aria-hidden="true">›</span>
   </button>
-  <footer class="dash-foot">Tap a class card to open its homework board · Everything is saved automatically</footer>
-</section>
+  <div class="today-chip" id="today-chip">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="3"/>
+      <line x1="16" y1="2" x2="16" y2="6"/>
+      <line x1="8" y1="2" x2="8" y2="6"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    <span id="today-text"></span>
+  </div>
+</header>
 
-<section id="phonics" class="view">
-  <header class="ph-head">
-    <div><button id="ph-back" class="home-btn display" type="button">🏠 <span>Classes</span></button></div>
-    <div class="ph-title">
-      <h2 class="display">🔤 Phonics</h2>
-      <p>Start with letter sounds, then short and long vowels, vowel pairs and blends</p>
+<main>
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" class="view active" aria-labelledby="dash-title">
+    <div class="dash-hero">
+      <div class="dash-hero-copy">
+        <h1 id="dash-title">Welcome to Fun Study</h1>
+        <p>Pick your class to open today’s homework board, or jump into the Phonics Lab to practice sounds together.</p>
+      </div>
+      <div class="dash-summary" id="dash-summary" aria-label="Classroom summary"></div>
     </div>
-    <div class="ph-right"></div>
-  </header>
-  <div id="ph-grid" class="ph-grid"></div>
-</section>
 
-<section id="phonics-set" class="view">
-  <header class="ph-head">
-    <div><button id="set-back" class="home-btn display" type="button">← <span>Phonics</span></button></div>
-    <div class="ph-title">
-      <h2 id="set-title" class="display">Alphabets</h2>
-      <p id="set-desc"></p>
+    <div class="section-label">
+      <span>Our Classes</span>
+      <span>4 groups</span>
     </div>
-    <div class="ph-right"><button id="set-edit" class="ghost-btn display" type="button">⚙ Edit pages</button></div>
-  </header>
-  <div id="set-grid" class="set-grid"></div>
-</section>
+    <div id="class-grid" class="class-grid"></div>
 
-<section id="classroom" class="view">
-  <header class="cr-head">
-    <div><button id="home-btn" class="home-btn display" type="button">🏠 <span>Classes</span></button></div>
-    <div class="cr-center">
-      <div class="cr-title"><div class="cr-planet" id="cr-planet" aria-hidden="true"></div><h2 id="cr-name" class="display">Mars</h2></div>
-      <label class="due-banner">📅 Due <input type="date" id="due-input"><span id="due-text"></span></label>
+    <div class="phonics-shelf" id="phonics-shelf" role="region" aria-label="Phonics Lab">
+      <div class="block-stack" aria-hidden="true">
+        <span class="wood-block b1">Aa</span>
+        <span class="wood-block b2">ee</span>
+        <span class="wood-block b3">bl</span>
+      </div>
+      <div class="ps-body">
+        <h2 class="ps-title">Phonics Lab</h2>
+        <p class="ps-sub">Practice letter sounds, short &amp; long vowels, vowel pairs, and consonant blends — tap any card to hear or play.</p>
+        <div class="ps-quick" id="ps-quick"></div>
+      </div>
+      <button id="phonics-open-btn" class="btn ps-cta" type="button">
+        <span>Explore Phonics</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
     </div>
-    <div class="cr-right">
-      <button id="copy-btn" class="act-btn copy-btn display" type="button" title="Copy the homework as a message for parents">📋 Copy for parents</button>
-      <button id="reset-all-btn" class="act-btn reset-all-btn display" type="button" title="Remove all homework in this class">↺ Reset All</button>
+
+    <footer class="dash-footer">Progress and homework links save automatically on this device.</footer>
+  </section>
+
+  <!-- ============ CLASSROOM BOARD ============ -->
+  <section id="classroom" class="view" aria-labelledby="cr-name">
+    <div class="view-toolbar">
+      <button id="home-btn" class="btn btn-back" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>All classes</span>
+      </button>
+      <div class="toolbar-actions">
+        <button id="copy-btn" class="btn btn-soft" type="button" title="Copy the homework message for parents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy for parents</span>
+        </button>
+        <button id="reset-all-btn" class="btn btn-danger-ghost" type="button" title="Remove all homework in this class">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset all</span>
+        </button>
+      </div>
     </div>
-  </header>
-  <div class="hw-body">
-    <div class="panel" id="task-panel">
-      <h3 class="display">📝 Homework <small id="task-count"></small></h3>
-      <div class="scroll" id="tasks"></div>
-      <div class="add-form">
-        <div class="add-row">
-          <input id="task-input" type="text" maxlength="140" placeholder="Type the homework, e.g. Read page 12 aloud 3 times" autocomplete="off">
-          <input id="link-input" class="link-in" type="text" placeholder="Link (optional)" autocomplete="off" title="Optional: a web address or file path, e.g. jupiter-teddy-doll.html">
-          <button id="add-btn" class="add-btn display" type="button">＋ Add</button>
+
+    <div class="class-banner">
+      <div class="cb-left">
+        <div class="cb-planet" id="cr-planet" aria-hidden="true"></div>
+        <div class="cb-heading">
+          <div class="cb-title-line">
+            <h1 id="cr-name">Mars</h1>
+          </div>
+          <div class="cb-roster" id="cr-roster"></div>
+        </div>
+      </div>
+      <div class="cb-right">
+        <label class="due-control">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="due-label">Due</span>
+          <input type="date" id="due-input" aria-label="Homework due date">
+          <span id="due-text"></span>
+        </label>
+        <div class="cb-progress" id="cb-progress">
+          <div class="cb-bar"><i id="cb-bar-fill"></i></div>
+          <span id="cb-progress-text">0/0 done</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="pick" class="view">
-  <div class="pick-wrap">
-    <div class="pick-head">
-      <button id="pick-back" class="home-btn display" type="button">← <span>Back</span></button>
-      <div class="pick-title" id="pick-task"></div>
+    <div class="hw-header">
+      <h2>Homework List</h2>
+      <span class="hw-count" id="task-count"></span>
     </div>
-    <p class="pick-ask" id="pick-ask">Tap your name to start 👇</p>
-    <div class="pick-grid" id="pick-grid"></div>
-    <p class="pick-note">Your teacher can see who has finished ✓</p>
-    <div class="pick-foot" id="pick-foot">
-      <button id="pick-skip" class="ghost-btn" type="button">▶ Open without a name</button>
+
+    <div id="tasks" class="task-list"></div>
+
+    <form class="add-composer" id="add-form" novalidate>
+      <label class="add-composer-label" for="task-input">Add a new homework task</label>
+      <div class="add-row">
+        <input id="task-input" class="field" type="text" maxlength="140" placeholder="e.g. Read page 12 aloud three times" autocomplete="off">
+        <input id="link-input" class="field" type="text" placeholder="Activity link (optional)" autocomplete="off" title="Optional: a web address or local HTML path">
+        <button id="add-btn" class="btn btn-primary add-submit" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>Add task</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ NAME PICKER ============ -->
+  <section id="pick" class="view" aria-labelledby="pick-heading">
+    <div class="pick-shell">
+      <div class="view-toolbar">
+        <button id="pick-back" class="btn btn-back" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back to class</span>
+        </button>
+      </div>
+
+      <div class="pick-task-card">
+        <div class="pick-task-icon" id="pick-task-icon" aria-hidden="true"></div>
+        <p class="pick-task-text" id="pick-task"></p>
+      </div>
+
+      <div class="pick-prompt">
+        <h1 id="pick-heading">Who is starting?</h1>
+        <p id="pick-ask">Tap your name to check in and begin your activity.</p>
+      </div>
+
+      <div class="pick-grid" id="pick-grid"></div>
+
+      <div class="pick-foot">
+        <button id="pick-skip" class="btn btn-soft" type="button">Open without a name</button>
+        <p class="pick-note" id="pick-note">Your teacher can see everyone’s check-in on the class board.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHONICS LAB HUB ============ -->
+  <section id="phonics" class="view" aria-labelledby="ph-heading">
+    <div class="view-toolbar">
+      <button id="ph-back" class="btn btn-back" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>All classes</span>
+      </button>
+    </div>
+
+    <div class="page-intro">
+      <h1 id="ph-heading">Phonics Lab</h1>
+      <p>Start with letter sounds, then build confidence with short vowels, long vowels, vowel pairs, and consonant blends.</p>
+    </div>
+
+    <div id="ph-grid" class="ph-grid"></div>
+  </section>
+
+  <!-- ============ PHONICS SET DETAIL ============ -->
+  <section id="phonics-set" class="view" aria-labelledby="set-title">
+    <div class="view-toolbar">
+      <button id="set-back" class="btn btn-back" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Phonics Lab</span>
+      </button>
+      <div class="toolbar-actions">
+        <button id="set-edit" class="btn btn-soft" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span id="set-edit-label">Edit pages</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="set-head-banner" id="set-banner">
+      <div class="set-head-left">
+        <div class="set-head-badge" id="set-badge">Aa</div>
+        <div>
+          <h1 id="set-title">Alphabets</h1>
+          <p id="set-desc">Say the letter name, then its sound</p>
+        </div>
+      </div>
+      <span class="set-hint" id="set-hint">Tap the speaker to hear any sound</span>
+    </div>
+
+    <div id="set-grid" class="set-grid"></div>
+  </section>
+</main>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-msg"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="btn btn-soft" type="button">Cancel</button>
+      <button id="confirm-ok" class="btn btn-danger" type="button">Delete</button>
     </div>
   </div>
-</section>
+</div>
+
+<!-- ============ PHONICS LINK MODAL ============ -->
+<div class="modal-backdrop" id="link-modal" role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+  <form class="modal" id="link-modal-form" novalidate>
+    <h3 id="link-modal-title">Edit sound page</h3>
+    <p id="link-modal-desc"></p>
+    <div class="modal-field-wrap">
+      <label for="link-modal-input">Web address or file path</label>
+      <input id="link-modal-input" class="field" type="text" placeholder="e.g. phonics/alphabet/letter_a.html" autocomplete="off">
+      <div class="modal-default-note" id="link-modal-default"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="link-modal-clear" class="btn btn-danger-ghost spacer" type="button">Remove</button>
+      <button id="link-modal-cancel" class="btn btn-soft" type="button">Cancel</button>
+      <button id="link-modal-save" class="btn btn-primary" type="submit">Save page</button>
+    </div>
+  </form>
+</div>
 
 <script>
-const STORAGE_KEY='kg-classroom-homework-v1';
-const CLASSES=[
-  {name:'Mars',cn:'火星班',c1:'#ff4d5e',c2:'#ff9a44',glow:'rgba(255,77,94,.55)',students:['Rosie','Seven']},
-  {name:'Mercury',cn:'水星班',c1:'#16b364',c2:'#a8e34d',glow:'rgba(22,179,100,.55)',students:['Dylan','Felix','Tylor','Victor']},
-  {name:'Jupiter',cn:'木星班',c1:'#fb8b24',c2:'#f7c948',glow:'rgba(251,139,36,.55)',students:['Jocelyne','Owen','ManMan']},
-  {name:'Venus',cn:'金星班',c1:'#2f7cf6',c2:'#38d6f0',glow:'rgba(47,124,246,.55)',students:['Xuan','William','Faldy','Gavin']},
+const STORAGE_KEY = 'kg-classroom-homework-v1';
+const PH_KEY = 'kg-phonics-links-v1';
+
+const CLASSES = [
+  {
+    name: 'Mars',
+    cMain: '#ff4d5e',
+    cAccent: '#ff9a44',
+    cGlow: 'rgba(255, 77, 94, .55)',
+    cDeep: '#c22536',
+    students: ['Rosie', 'Seven']
+  },
+  {
+    name: 'Mercury',
+    cMain: '#16b364',
+    cAccent: '#78d94d',
+    cGlow: 'rgba(22, 179, 100, .55)',
+    cDeep: '#0d7a43',
+    students: ['Dylan', 'Felix', 'Tylor', 'Victor']
+  },
+  {
+    name: 'Jupiter',
+    cMain: '#fb8b24',
+    cAccent: '#f7c948',
+    cGlow: 'rgba(251, 139, 36, .55)',
+    cDeep: '#b85a06',
+    students: ['Jocelyne', 'Owen', 'ManMan']
+  },
+  {
+    name: 'Venus',
+    cMain: '#2f7cf6',
+    cAccent: '#38d6f0',
+    cGlow: 'rgba(47, 124, 246, .55)',
+    cDeep: '#184fb0',
+    students: ['Xuan', 'William', 'Faldy', 'Gavin']
+  }
 ];
 
-/* ---------- state ---------- */
-function defaultState(){const s={};CLASSES.forEach(c=>s[c.name]={due:'',tasks:[]});return s}
-function load(){
-  const base=defaultState();
-  try{
-    const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
-    if(p) CLASSES.forEach(c=>{
-      const x=p[c.name]; if(!x) return;
-      if(typeof x.due==='string') base[c.name].due=x.due;
-      if(Array.isArray(x.tasks)) base[c.name].tasks=x.tasks.filter(t=>t&&typeof t.text==='string').map(t=>({
-        id:String(t.id||Math.random().toString(36).slice(2)),
-        text:t.text,
-        link:typeof t.link==='string'?t.link:'',
-        complete:!!t.complete,
-        done:(t.done&&typeof t.done==='object')?t.done:{}
-      }));
-      // drop duplicate homework (same id, or same text + link)
-      const seenId=new Set(),seenKey=new Set();
-      base[c.name].tasks=base[c.name].tasks.filter(t=>{
-        const key=t.text.trim()+'|'+(t.link||'').trim();
-        if(seenId.has(t.id)||seenKey.has(key))return false;
-        seenId.add(t.id);seenKey.add(key);return true;
+const AVATAR_PALETTE = [
+  '#ff4d5e', '#2f7cf6', '#16b364', '#fb8b24',
+  '#7c3aed', '#ec4899', '#0ea5c6', '#f59e0b'
+];
+
+function studentColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
+}
+
+/* ---------- State & Storage (100% compatible with original) ---------- */
+function defaultState() {
+  const s = {};
+  CLASSES.forEach(c => { s[c.name] = { due: '', tasks: [] }; });
+  return s;
+}
+
+function load() {
+  const base = defaultState();
+  try {
+    const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (p) {
+      CLASSES.forEach(c => {
+        const x = p[c.name];
+        if (!x) return;
+        if (typeof x.due === 'string') base[c.name].due = x.due;
+        if (Array.isArray(x.tasks)) {
+          base[c.name].tasks = x.tasks
+            .filter(t => t && typeof t.text === 'string')
+            .map(t => ({
+              id: String(t.id || Math.random().toString(36).slice(2)),
+              text: t.text,
+              link: typeof t.link === 'string' ? t.link : '',
+              complete: !!t.complete,
+              done: (t.done && typeof t.done === 'object') ? t.done : {}
+            }));
+        }
+        const seenId = new Set(), seenKey = new Set();
+        base[c.name].tasks = base[c.name].tasks.filter(t => {
+          const key = t.text.trim() + '|' + (t.link || '').trim();
+          if (seenId.has(t.id) || seenKey.has(key)) return false;
+          seenId.add(t.id);
+          seenKey.add(key);
+          return true;
+        });
       });
-    });
-    const seeded=new Set(p&&Array.isArray(p._seededIds)?p._seededIds:(p&&p._seeded?['teddy-doll-u6']:[]));
-    const SEEDS=[
-      {id:'teddy-doll-u6',text:'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)',link:'https://bjfunstudy.app/jupiter/unit6/listen_and_circle.html'},
-      {id:'picnic-u6',text:"Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)",link:'https://bjfunstudy.app/jupiter/unit6/picnic_listen_and_choose.html'},
-      {id:'who-says-u6',text:'Who says it? Teddy or Doll (Unit 6, p. 63)',link:'https://bjfunstudy.app/jupiter/unit6/teddy_or_doll.html'}
+    }
+    const seeded = new Set(
+      p && Array.isArray(p._seededIds)
+        ? p._seededIds
+        : (p && p._seeded ? ['teddy-doll-u6'] : [])
+    );
+    const SEEDS = [
+      { id: 'teddy-doll-u6', text: 'Listen and circle ❤ or ❌ — Teddy or Doll (Unit 6, p. 63)', link: 'https://bjfunstudy.app/jupiter/unit6/listen_and_circle.html' },
+      { id: 'picnic-u6', text: "Teddy and Doll's Picnic — listen and choose (Unit 6, p. 63)", link: 'https://bjfunstudy.app/jupiter/unit6/picnic_listen_and_choose.html' },
+      { id: 'who-says-u6', text: 'Who says it? Teddy or Doll (Unit 6, p. 63)', link: 'https://bjfunstudy.app/jupiter/unit6/teddy_or_doll.html' }
     ];
-    // keep the built-in homework pointing at the current web addresses
-    SEEDS.forEach(t=>{const old=base.Jupiter.tasks.find(z=>z.id===t.id);if(old)old.link=t.link});
-    SEEDS.forEach(t=>{if(!seeded.has(t.id)){if(!base.Jupiter.tasks.some(z=>z.id===t.id||(z.text===t.text&&z.link===t.link)))base.Jupiter.tasks.push({...t,done:{}});seeded.add(t.id)}});
-    base._seededIds=[...seeded];
-    if(p&&p._seedCleared)base._seedCleared=true;   // a deliberate Reset All stays empty
-    // Safety net: an empty Jupiter list (accidental reset, cleared browser data) gets the
-    // built-in Unit 6 homework back.
-    if(!base.Jupiter.tasks.length&&!base._seedCleared)base.Jupiter.tasks=SEEDS.map(s=>({...s,complete:false,done:{}}));
-  }catch(e){}
+    SEEDS.forEach(t => {
+      const old = base.Jupiter.tasks.find(z => z.id === t.id);
+      if (old) old.link = t.link;
+    });
+    SEEDS.forEach(t => {
+      if (!seeded.has(t.id)) {
+        if (!base.Jupiter.tasks.some(z => z.id === t.id || (z.text === t.text && z.link === t.link))) {
+          base.Jupiter.tasks.push({ ...t, complete: false, done: {} });
+        }
+        seeded.add(t.id);
+      }
+    });
+    base._seededIds = [...seeded];
+    if (p && p._seedCleared) base._seedCleared = true;
+    if (!base.Jupiter.tasks.length && !base._seedCleared) {
+      base.Jupiter.tasks = SEEDS.map(s => ({ ...s, complete: false, done: {} }));
+    }
+  } catch (e) {}
   return base;
 }
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
-let state=load(), currentClass=null, pickTask=null, pickMode='play';
 
-/* ---------- helpers ---------- */
-const $=(s,r=document)=>r.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const safeLink=l=>{l=(l||'').trim();return l&&!/^\s*(javascript|data|vbscript):/i.test(l)?l:''};
-const cls=n=>CLASSES.find(c=>c.name===n);
-const fmtDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
-function stats(name){
-  const c=cls(name),tasks=state[name].tasks,total=tasks.length*c.students.length;
-  let done=0;tasks.forEach(t=>c.students.forEach(s=>{if(t.done[s])done++}));
-  return {done,total};
-}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)}
-
-/* ---------- stars ---------- */
-(function(){const w=$('#stars'),f=document.createDocumentFragment();
-  for(let i=0;i<90;i++){const s=document.createElement('span');s.className='star';const z=(Math.random()*2.4+1).toFixed(1);
-    s.style.cssText=`width:${z}px;height:${z}px;left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(2.4+Math.random()*2.6).toFixed(2)}s`;f.appendChild(s)}
-  w.appendChild(f)})();
-
-/* ---------- confetti ---------- */
-const canvas=$('#confetti'),ctx=canvas.getContext('2d');let parts=[],raf=null;
-function sizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight}sizeCanvas();addEventListener('resize',sizeCanvas);
-function burst(x,y,colors,n=30){
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=3.5+Math.random()*8;
-    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3.2,life:1,decay:.011+Math.random()*.014,size:5+Math.random()*9,color:colors[i%colors.length],rot:Math.random()*3,vr:(Math.random()-.5)*.32,circle:Math.random()<.4})}
-  if(!raf)loop();
-}
-function loop(){
-  raf=requestAnimationFrame(loop);ctx.clearRect(0,0,canvas.width,canvas.height);
-  parts=parts.filter(p=>p.life>0);
-  if(!parts.length){cancelAnimationFrame(raf);raf=null;return}
-  for(const p of parts){p.vy+=.22;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.rot+=p.vr;p.life-=p.decay;
-    ctx.save();ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-    if(p.circle){ctx.beginPath();ctx.arc(0,0,p.size/2,0,6.283);ctx.fill()}else ctx.fillRect(-p.size/2,-p.size*.35,p.size,p.size*.7);
-    ctx.restore()}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
-/* ---------- dashboard ---------- */
-function planetHTML(c,cr){
-  const rings=c.name==='Jupiter'?'<span class="ring back"></span><span class="ring front"></span>':'';
-  const craters=c.name==='Jupiter'?'':'<span class="crater c1"></span><span class="crater c2"></span><span class="crater c3"></span>';
-  return `<div class="${cr?'cr-planet':'planet'}" ${cr?'id="cr-planet"':''} style="--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}">${rings}<span class="globe">${craters}</span></div>`;
-}
-function renderDashboard(){
-  $('#class-grid').innerHTML=CLASSES.map(c=>{
-    const n=state[c.name].tasks.length,due=state[c.name].due;
-    return `<button class="class-card" type="button" data-class="${c.name}" style="--c1:${c.c1};--c2:${c.c2};--glow:${c.glow}">
-      <div class="planet-wrap">${planetHTML(c)}</div>
-      <h2 class="display">${c.name}</h2>
-      <div class="class-stats"><span class="pill">👥 ${c.students.length}</span><span class="pill">📝 ${n}</span></div>
-      <div class="class-due">${due?'📅 Due '+fmtDate(due):'No due date yet'}</div>
-    </button>`}).join('');
+let state = load();
+let currentClass = null;
+let pickTask = null;
+let pickMode = 'play';
+
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[m]));
+const safeLink = l => {
+  l = (l || '').trim();
+  return l && !/^\s*(javascript|data|vbscript):/i.test(l) ? l : '';
+};
+const cls = n => CLASSES.find(c => c.name === n);
+const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+
+function classStats(name) {
+  const c = cls(name);
+  const tasks = state[name].tasks;
+  const total = tasks.length * c.students.length;
+  let done = 0;
+  tasks.forEach(t => c.students.forEach(s => { if (t.done[s]) done++; }));
+  return { done, total, taskCount: tasks.length, pct: total ? Math.round((done / total) * 100) : 0 };
 }
 
-/* ---------- classroom ---------- */
-function openClass(name){
-  currentClass=name;const c=cls(name),root=$('#classroom');
-  root.style.setProperty('--c1',c.c1);root.style.setProperty('--c2',c.c2);root.style.setProperty('--glow',c.glow);
-  $('#cr-name').textContent=c.name;
-  $('#cr-planet').outerHTML=planetHTML(c,true);
-  $('#due-input').value=state[name].due;
-  renderClass();show('classroom');
-}
-function show(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
-  if(id==='dashboard'){currentClass=null;renderDashboard()}
-}
-function renderClass(){
-  const name=currentClass,c=cls(name),d=state[name],n=c.students.length;
-  $('#due-text').textContent=d.due?fmtDate(d.due):'(pick a date)';
-  $('#task-count').textContent=d.tasks.length?d.tasks.length+(d.tasks.length===1?' task':' tasks'):'';
-
-  $('#tasks').innerHTML=d.tasks.length?d.tasks.map(t=>{
-    const k=c.students.filter(z=>t.done[z]).length,all=k===n;
-    return `<div class="task${all?' all-done':''}" data-open="${t.id}">
-      <div class="task-ico">📝</div>
-      <div class="task-main">
-        <div class="task-top">
-          <div class="task-text">${esc(t.text)}</div>
-          <button class="task-count" type="button" data-manage="${t.id}" title="Tap to change who has done it">${all?'🏆 ':''}${k}/${n}</button>
-          <button class="x-btn" type="button" data-del="${t.id}" title="Delete this homework">✕</button>
-        </div>
-        ${safeLink(t.link)?`<button class="open-btn" type="button" data-open-btn="${t.id}">▶ Open activity</button>`:`<button class="open-btn" type="button" data-open-btn="${t.id}">✋ Who is doing it?</button>`}
-      </div></div>`}).join('')
-    :`<div class="empty-note"><span>🚀</span>No homework yet!<br>Type the first task below and press Add.</div>`;
-
-  $('#reset-all-btn').disabled=!d.tasks.length;
-  $('#copy-btn').disabled=!d.tasks.length;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-/* ---------- name page: who is playing ---------- */
-function openPick(taskId,mode){
-  const t=state[currentClass]&&state[currentClass].tasks.find(z=>z.id===taskId);if(!t)return;
-  pickTask=taskId;pickMode=mode==='manage'?'manage':'play';
-  const c=cls(currentClass),root=$('#pick');
-  root.style.setProperty('--c1',c.c1);root.style.setProperty('--c2',c.c2);root.style.setProperty('--glow',c.glow);
-  $('#pick-task').textContent=t.text;
-  $('#pick-ask').textContent=pickMode==='manage'?'Tap a name to change who has done it ✓':'Tap your name to start 👇';
-  const skip=$('#pick-skip');
-  skip.textContent=pickMode==='manage'?'✓ Done':'▶ Open without a name';
-  skip.style.display=(pickMode==='manage'||safeLink(t.link))?'':'none';
-  renderPick();show('pick');
+/* ---------- Custom SVG Artwork ---------- */
+function planetSVG(name) {
+  /* planets kept from the first design: glossy gradient globe + craters (Jupiter gets a ring) */
+  const c = cls(name) || CLASSES[0];
+  const hasRing = name === 'Jupiter';
+  const rings = hasRing
+    ? '<span class="ring back"></span><span class="ring front"></span>'
+    : '';
+  const craters = hasRing
+    ? ''
+    : '<span class="crater c1"></span><span class="crater c2"></span><span class="crater c3"></span>';
+  return `<div class="planet-art" style="--p1:${c.cMain};--p2:${c.cAccent};--glow:${c.cGlow}" aria-hidden="true">${rings}<span class="globe">${craters}</span></div>`;
 }
-function renderPick(){
-  const c=cls(currentClass),t=state[currentClass].tasks.find(z=>z.id===pickTask);if(!t)return;
-  $('#pick-grid').innerHTML=c.students.map(s=>
-    `<button type="button" class="name-btn${t.done[s]?' on':''}" data-name="${esc(s)}">${esc(s)}${t.done[s]?'<span class="tick">✓</span>':''}</button>`).join('');
+
+function taskIconSVG(text) {
+  const s = (text || '').toLowerCase();
+  if (/listen|audio|hear|music|song/.test(s)) {
+    return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>`;
+  }
+  if (/read|book|page|story/.test(s)) {
+    return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 19.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 1 22 19.5V5.5Z"/></svg>`;
+  }
+  if (/who says|speak|say|talk|picnic|dialog/.test(s)) {
+    return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>`;
+  }
+  if (/write|trace|copy|spell|draw/.test(s)) {
+    return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  }
+  return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>`;
 }
-$('#pick-grid').addEventListener('click',e=>{
-  const b=e.target.closest('[data-name]');if(!b)return;
-  const s=b.dataset.name,c=cls(currentClass),t=state[currentClass].tasks.find(z=>z.id===pickTask);if(!t)return;
-  const x=e.clientX||innerWidth/2, y=e.clientY||innerHeight/2;
-  if(pickMode==='manage'){
-    if(t.done[s])delete t.done[s];else t.done[s]=true;
-    save();renderPick();renderClass();
-    if(t.done[s])burst(x,y,[c.c1,c.c2,'#ffe066','#fff'],18);
+
+const CHECK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const ARROW_RIGHT_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+const SPEAKER_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+const TRASH_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
+const EDIT_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
+const PLUS_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>`;
+
+/* ---------- Warm Storybook Confetti ---------- */
+const canvas = $('#confetti');
+const ctx = canvas.getContext('2d');
+let parts = [], raf = null;
+function sizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+sizeCanvas();
+addEventListener('resize', sizeCanvas);
+
+function burst(x, y, colors, n = 28) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 3.2 + Math.random() * 7.2;
+    parts.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 3.4,
+      life: 1,
+      decay: 0.014 + Math.random() * 0.015,
+      size: 6 + Math.random() * 7,
+      color: colors[i % colors.length],
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.28,
+      circle: Math.random() < 0.35
+    });
+  }
+  if (!raf) loop();
+}
+function loop() {
+  raf = requestAnimationFrame(loop);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  parts = parts.filter(p => p.life > 0);
+  if (!parts.length) { cancelAnimationFrame(raf); raf = null; return; }
+  for (const p of parts) {
+    p.vy += 0.22;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= 0.99;
+    p.rot += p.vr;
+    p.life -= p.decay;
+    ctx.save();
+    ctx.globalAlpha = Math.max(p.life, 0);
+    ctx.fillStyle = p.color;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    if (p.circle) {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-p.size / 2, -p.size * 0.34, p.size, p.size * 0.68);
+    }
+    ctx.restore();
+  }
+}
+
+/* ---------- Custom Modals ---------- */
+let confirmCb = null;
+function openConfirm({ title, message, okText = 'Confirm', danger = true, onConfirm }) {
+  $('#confirm-title').textContent = title;
+  $('#confirm-msg').textContent = message;
+  const okBtn = $('#confirm-ok');
+  okBtn.textContent = okText;
+  okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+  confirmCb = onConfirm;
+  $('#confirm-modal').classList.add('open');
+  setTimeout(() => okBtn.focus(), 20);
+}
+function closeConfirm() {
+  $('#confirm-modal').classList.remove('open');
+  confirmCb = null;
+}
+$('#confirm-cancel').addEventListener('click', closeConfirm);
+$('#confirm-ok').addEventListener('click', () => {
+  const fn = confirmCb;
+  closeConfirm();
+  if (fn) fn();
+});
+$('#confirm-modal').addEventListener('click', e => {
+  if (e.target === $('#confirm-modal')) closeConfirm();
+});
+
+let editingPhItem = null;
+function openLinkModal(setObj, item) {
+  editingPhItem = { setObj, item };
+  const k = phKey(setObj.id, item.label);
+  const def = phDefault(setObj.id, item.label);
+  const cur = phLinks[k] || def;
+  $('#link-modal-title').textContent = `Edit page for “${item.label}”`;
+  $('#link-modal-desc').textContent = item.word
+    ? `Add a web link or local activity page for “${item.label}” (${item.word}).`
+    : `Add a web link or local activity page for “${item.label}”.`;
+  $('#link-modal-input').value = cur;
+  $('#link-modal-default').textContent = def ? `Built-in page: ${def}` : 'No built-in page — leave empty to remove the link.';
+  $('#link-modal-clear').style.display = (phLinks[k] || cur) ? '' : 'none';
+  $('#link-modal').classList.add('open');
+  setTimeout(() => { $('#link-modal-input').focus(); $('#link-modal-input').select(); }, 30);
+}
+function closeLinkModal() {
+  $('#link-modal').classList.remove('open');
+  editingPhItem = null;
+}
+$('#link-modal-cancel').addEventListener('click', closeLinkModal);
+$('#link-modal').addEventListener('click', e => {
+  if (e.target === $('#link-modal')) closeLinkModal();
+});
+$('#link-modal-clear').addEventListener('click', () => {
+  if (!editingPhItem) return;
+  const { setObj, item } = editingPhItem;
+  delete phLinks[phKey(setObj.id, item.label)];
+  phSave();
+  closeLinkModal();
+  renderPhSet();
+  const fallback = phDefault(setObj.id, item.label);
+  toast(fallback ? `Reset “${item.label}” to built-in page` : `Page removed for “${item.label}”`);
+});
+$('#link-modal-form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!editingPhItem) return;
+  const { setObj, item } = editingPhItem;
+  const k = phKey(setObj.id, item.label);
+  const clean = safeLink($('#link-modal-input').value);
+  if (clean) phLinks[k] = clean;
+  else delete phLinks[k];
+  phSave();
+  closeLinkModal();
+  renderPhSet();
+  toast(clean ? `Saved page for “${item.label}”` : `Page removed for “${item.label}”`);
+});
+
+/* ---------- Theme Helper ---------- */
+function applyClassTheme(el, c) {
+  el.style.setProperty('--c-main', c.cMain);
+  el.style.setProperty('--c-accent', c.cAccent);
+  el.style.setProperty('--c-glow', c.cGlow);
+  el.style.setProperty('--c-deep', c.cDeep);
+}
+
+/* ---------- Navigation ---------- */
+function show(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (id === 'dashboard') {
+    currentClass = null;
+    renderDashboard();
+  }
+}
+
+/* ---------- Today Date Header ---------- */
+(function initToday() {
+  const now = new Date();
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const rest = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  $('#today-text').innerHTML = `<span class="chip-day-full">${esc(weekday)}, </span>${esc(rest)}`;
+})();
+
+/* ---------- Dashboard ---------- */
+function renderDashboard() {
+  const totalStudents = CLASSES.reduce((sum, c) => sum + c.students.length, 0);
+  const totalTasks = CLASSES.reduce((sum, c) => sum + state[c.name].tasks.length, 0);
+  const totalDone = CLASSES.reduce((sum, c) => sum + classStats(c.name).done, 0);
+  const totalPossible = CLASSES.reduce((sum, c) => sum + classStats(c.name).total, 0);
+
+  $('#dash-summary').innerHTML = `
+    <span><strong>${totalStudents}</strong>students</span>
+    <span class="summary-sep" aria-hidden="true"></span>
+    <span><strong>${totalTasks}</strong>${totalTasks === 1 ? 'task' : 'tasks'}</span>
+    <span class="summary-sep" aria-hidden="true"></span>
+    <span><strong>${totalDone}/${totalPossible}</strong>done</span>
+  `;
+
+  $('#class-grid').innerHTML = CLASSES.map(c => {
+    const st = classStats(c.name);
+    const due = state[c.name].due;
+    const dueLabel = due ? `Due ${fmtDate(due)}` : 'No due date';
+    return `<button class="class-card" type="button" data-class="${esc(c.name)}"
+      style="--c-main:${c.cMain};--c-accent:${c.cAccent};--c-glow:${c.cGlow};--c-deep:${c.cDeep}">
+      <div class="cc-stage">
+        ${planetSVG(c.name)}
+      </div>
+      <div class="cc-title-row">
+        <h2 class="cc-name">${esc(c.name)}</h2>
+        <span class="cc-arrow" aria-hidden="true">${ARROW_RIGHT_SVG}</span>
+      </div>
+      <div class="cc-meta">
+        <span>${c.students.length} students</span>
+        <span class="cc-dot" aria-hidden="true"></span>
+        <span>${st.taskCount} ${st.taskCount === 1 ? 'task' : 'tasks'}</span>
+      </div>
+      <div class="cc-meter" aria-label="${st.pct}% complete"><i style="width:${st.pct}%"></i></div>
+      <div class="cc-foot">
+        <span class="cc-due-badge${due ? ' has-due' : ''}">${esc(dueLabel)}</span>
+        <span>${st.total ? `${st.done}/${st.total}` : 'Ready'}</span>
+      </div>
+    </button>`;
+  }).join('');
+
+  $('#ps-quick').innerHTML = PH_SETS.map(s =>
+    `<button type="button" class="ps-pill" data-quick-ph="${esc(s.id)}">${esc(s.name)}</button>`
+  ).join('');
+}
+
+/* ---------- Classroom Board ---------- */
+function openClass(name) {
+  currentClass = name;
+  const c = cls(name);
+  applyClassTheme($('#classroom'), c);
+  $('#cr-name').textContent = c.name;
+  $('#cr-planet').innerHTML = planetSVG(c.name);
+  $('#cr-roster').innerHTML = c.students.map(s =>
+    `<span class="roster-chip">
+      <span class="roster-dot" style="background:${studentColor(s)}" aria-hidden="true">${esc(s.charAt(0).toUpperCase())}</span>
+      ${esc(s)}
+    </span>`
+  ).join('');
+  $('#due-input').value = state[name].due;
+  renderClass();
+  show('classroom');
+}
+
+function renderClass() {
+  const name = currentClass;
+  const c = cls(name);
+  const d = state[name];
+  const n = c.students.length;
+  const st = classStats(name);
+
+  $('#due-text').textContent = d.due ? fmtDate(d.due) : 'Pick date';
+  $('#task-count').textContent = d.tasks.length ? `${d.tasks.length} ${d.tasks.length === 1 ? 'task' : 'tasks'}` : 'Empty';
+  $('#cb-bar-fill').style.width = `${st.pct}%`;
+  $('#cb-progress-text').textContent = st.total ? `${st.done}/${st.total} done` : 'No tasks yet';
+
+  $('#tasks').innerHTML = d.tasks.length
+    ? d.tasks.map(t => {
+        const k = c.students.filter(z => t.done[z]).length;
+        const all = k === n && n > 0;
+        const hasLink = !!safeLink(t.link);
+        const miniDots = c.students.map(s => {
+          const isDone = !!t.done[s];
+          return `<span class="mini-stu${isDone ? ' done' : ''}">
+            <span class="av" aria-hidden="true">${isDone ? '✓' : esc(s.charAt(0).toUpperCase())}</span>
+            ${esc(s)}
+          </span>`;
+        }).join('');
+        return `<article class="task-card${all ? ' all-done' : ''}" data-open="${esc(t.id)}">
+          <div class="task-icon-box" aria-hidden="true">${taskIconSVG(t.text)}</div>
+          <div class="task-content">
+            <h3 class="task-title">${esc(t.text)}</h3>
+            <div class="task-subrow">
+              <div class="task-avatars" aria-label="Student progress">${miniDots}</div>
+            </div>
+          </div>
+          <div class="task-controls">
+            <button class="count-btn" type="button" data-manage="${esc(t.id)}" title="Teacher: tap to update who has finished">
+              ${all ? '★ ' : ''}${k}/${n}
+            </button>
+            <button class="btn btn-primary task-action-btn" type="button" data-open-btn="${esc(t.id)}">
+              <span>${hasLink ? 'Open activity' : 'Check in'}</span>
+              ${ARROW_RIGHT_SVG}
+            </button>
+            <button class="del-btn" type="button" data-del="${esc(t.id)}" aria-label="Delete homework" title="Delete this homework">
+              ${TRASH_SVG}
+            </button>
+          </div>
+        </article>`;
+      }).join('')
+    : `<div class="empty-state">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 19.5V5.5Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 1 22 19.5V5.5Z"/>
+        </svg>
+        <h3>No homework posted yet</h3>
+        <p>Write the first task in the box below and press Add task.</p>
+      </div>`;
+
+  $('#reset-all-btn').disabled = !d.tasks.length;
+  $('#copy-btn').disabled = !d.tasks.length;
+}
+
+/* ---------- Name Picker ("Who is starting?") ---------- */
+function openPick(taskId, mode) {
+  const t = state[currentClass] && state[currentClass].tasks.find(z => z.id === taskId);
+  if (!t) return;
+  pickTask = taskId;
+  pickMode = mode === 'manage' ? 'manage' : 'play';
+  const c = cls(currentClass);
+  applyClassTheme($('#pick'), c);
+  $('#pick-task').textContent = t.text;
+  $('#pick-task-icon').innerHTML = taskIconSVG(t.text);
+
+  if (pickMode === 'manage') {
+    $('#pick-heading').textContent = 'Update check-ins';
+    $('#pick-ask').textContent = 'Tap any student name to toggle whether they finished.';
+    $('#pick-note').textContent = 'Teacher view — changes save automatically.';
+  } else {
+    $('#pick-heading').textContent = 'Who is starting?';
+    $('#pick-ask').textContent = safeLink(t.link)
+      ? 'Tap your name to check in and open the activity.'
+      : 'Tap your name to mark this homework done.';
+    $('#pick-note').textContent = 'Your teacher can see everyone’s check-in on the class board.';
+  }
+
+  const skip = $('#pick-skip');
+  skip.textContent = pickMode === 'manage' ? 'Done' : 'Open without a name';
+  skip.className = 'btn ' + (pickMode === 'manage' ? 'btn-primary' : 'btn-soft');
+  skip.style.display = (pickMode === 'manage' || safeLink(t.link)) ? '' : 'none';
+
+  renderPick();
+  show('pick');
+}
+
+function renderPick() {
+  const c = cls(currentClass);
+  const t = state[currentClass].tasks.find(z => z.id === pickTask);
+  if (!t) return;
+  $('#pick-grid').innerHTML = c.students.map(s => {
+    const done = !!t.done[s];
+    return `<button type="button" class="name-card${done ? ' on' : ''}" data-name="${esc(s)}">
+      <span class="name-check">${CHECK_SVG}</span>
+      <span class="name-avatar" style="background:${studentColor(s)}" aria-hidden="true">${esc(s.charAt(0).toUpperCase())}</span>
+      <span class="name-label">${esc(s)}</span>
+      <span class="name-status">${done ? 'Finished' : 'Tap to start'}</span>
+    </button>`;
+  }).join('');
+}
+
+$('#pick-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-name]');
+  if (!b) return;
+  const s = b.dataset.name;
+  const c = cls(currentClass);
+  const t = state[currentClass].tasks.find(z => z.id === pickTask);
+  if (!t) return;
+  const x = e.clientX || innerWidth / 2;
+  const y = e.clientY || innerHeight / 2;
+  const partyColors = [c.cMain, c.cAccent, '#ffe066', '#7ee8fa', '#ff8fab', '#ffffff'];
+
+  if (pickMode === 'manage') {
+    if (t.done[s]) delete t.done[s];
+    else t.done[s] = true;
+    save();
+    renderPick();
+    renderClass();
+    if (t.done[s]) burst(x, y, partyColors, 18);
     return;
   }
-  // student mode: their tap is the record, then the activity opens
-  t.done[s]=true;save();renderClass();
-  b.classList.add('picked');b.classList.remove('on');
-  b.innerHTML=esc(s)+'<span class="tick">✓</span>';
-  burst(x,y,[c.c1,c.c2,'#ffe066','#fff','#7ee8fa'],28);
-  if(c.students.every(z=>t.done[z]))burst(innerWidth/2,innerHeight/3,[c.c1,c.c2,'#ffe066','#fff','#7ee8fa'],70);
-  const link=safeLink(t.link);
-  toast(link?`${s} — let's go! 🚀`:`${s} is marked done ✓`);
-  if(link)setTimeout(()=>location.href=link,750);
-  else setTimeout(()=>show('classroom'),950);
-});
-$('#pick-back').addEventListener('click',()=>show('classroom'));
-$('#pick-skip').addEventListener('click',()=>{
-  const t=state[currentClass]&&state[currentClass].tasks.find(z=>z.id===pickTask);
-  if(pickMode==='manage'||!t||!safeLink(t.link)){show('classroom');return}
-  location.href=safeLink(t.link);
+
+  t.done[s] = true;
+  save();
+  renderClass();
+  b.classList.add('picked');
+  b.classList.remove('on');
+  b.querySelector('.name-status').textContent = 'Checked in!';
+  burst(x, y, partyColors, 28);
+  if (c.students.every(z => t.done[z])) {
+    burst(innerWidth / 2, innerHeight / 3, partyColors, 64);
+  }
+  const link = safeLink(t.link);
+  toast(link ? `Great job, ${s}! Opening activity…` : `${s} is marked done!`);
+  if (link) setTimeout(() => { location.href = link; }, 750);
+  else setTimeout(() => show('classroom'), 900);
 });
 
-/* ---------- actions ---------- */
-function addTask(){
-  const input=$('#task-input'),text=input.value.trim();
-  if(!text){input.focus();return}
-  const link=safeLink($('#link-input').value);
-  state[currentClass].tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),text,link,done:{}});
-  save();input.value='';$('#link-input').value='';renderClass();
-  const box=$('#tasks');box.scrollTop=box.scrollHeight;input.focus();
-}
-function toggle(taskId,student,x,y){
-  const c=cls(currentClass),t=state[currentClass].tasks.find(z=>z.id===taskId);if(!t)return;
-  if(t.done[student])delete t.done[student];else t.done[student]=true;
-  save();renderClass();
-  if(t.done[student]){
-    burst(x,y,[c.c1,c.c2,'#ffe066','#fff','#ff8fab'],20);
-    if(c.students.every(s=>t.done[s]))burst(innerWidth/2,innerHeight/3,[c.c1,c.c2,'#ffe066','#fff','#ff8fab','#7ee8fa'],70);
+$('#pick-back').addEventListener('click', () => show('classroom'));
+$('#pick-skip').addEventListener('click', () => {
+  const t = state[currentClass] && state[currentClass].tasks.find(z => z.id === pickTask);
+  if (pickMode === 'manage' || !t || !safeLink(t.link)) { show('classroom'); return; }
+  location.href = safeLink(t.link);
+});
+
+/* ---------- Homework Actions ---------- */
+function addTask() {
+  const input = $('#task-input');
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    toast('Type a homework task first.');
+    return;
   }
+  const link = safeLink($('#link-input').value);
+  state[currentClass].tasks.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    text,
+    link,
+    complete: false,
+    done: {}
+  });
+  save();
+  input.value = '';
+  $('#link-input').value = '';
+  renderClass();
+  toast('Homework added.');
+  input.focus();
 }
-function parentMessage(){
-  const d=state[currentClass];
-  let m=`📚 Homework — ${currentClass} Class\n`;
-  if(d.due)m+=`📅 Due: ${fmtDate(d.due)}\n`;
-  m+='\n'+d.tasks.map((t,i)=>`${i+1}. ${t.text}${/^https?:/i.test(safeLink(t.link))?'\n   👉 '+safeLink(t.link):''}`).join('\n');
-  return m+'\n\nThank you for your support! 🌟';
+
+function parentMessage() {
+  const d = state[currentClass];
+  let m = `📚 Homework — ${currentClass} Class\n`;
+  if (d.due) m += `📅 Due: ${fmtDate(d.due)}\n`;
+  m += '\n' + d.tasks.map((t, i) =>
+    `${i + 1}. ${t.text}${/^https?:/i.test(safeLink(t.link)) ? '\n   👉 ' + safeLink(t.link) : ''}`
+  ).join('\n');
+  return m + '\n\nThank you for your support! 🌟';
 }
-function copyText(text){
-  const fallback=()=>{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
-  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>true,()=>fallback());
+
+function copyText(text) {
+  const fallback = () => {
+    const a = document.createElement('textarea');
+    a.value = text;
+    a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a);
+    a.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove();
+    return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+  }
   return Promise.resolve(fallback());
 }
 
-/* ---------- phonics ---------- */
-const PH_LETTERS=[['Aa','apple'],['Bb','bee'],['Cc','cat'],['Dd','dog'],['Ee','egg'],['Ff','fan'],['Gg','goat'],['Hh','hat'],
+/* ---------- Phonics Data & Helpers (100% compatible) ---------- */
+const PH_LETTERS = [
+  ['Aa','apple'],['Bb','bee'],['Cc','cat'],['Dd','dog'],['Ee','egg'],['Ff','fan'],['Gg','goat'],['Hh','hat'],
   ['Ii','igloo'],['Jj','jam'],['Kk','king'],['Ll','lion'],['Mm','monkey'],['Nn','nose'],['Oo','otter'],['Pp','panda'],
   ['Qq','queen'],['Rr','run'],['Ss','socks'],['Tt','tiger'],['Uu','up'],['Vv','van'],['Ww','wolf'],['Xx','box'],
-  ['Yy','yo-yo'],['Zz','zebra']];
-const PH_SETS=[
-  {id:'alphabet',name:'Alphabets',icon:'🔤',desc:'Say the letter name, then its sound',
-   c1:'#7c3aed',c2:'#c4b5fd',glow:'rgba(124,58,237,.55)',items:PH_LETTERS},
-  {id:'short',name:'Short Vowels',icon:'🍎',desc:'a e i o u — the short sounds',
-   c1:'#ff4d5e',c2:'#ff9a44',glow:'rgba(255,77,94,.55)',
-   items:[['a','apple'],['e','egg'],['i','igloo'],['o','octopus'],['u','umbrella']]},
-  {id:'long',name:'Long Vowels',icon:'🦋',desc:'Magic e — the vowel says its name',
-   c1:'#2f7cf6',c2:'#38d6f0',glow:'rgba(47,124,246,.55)',
-   items:[['a_e','cake'],['e_e','these'],['i_e','bike'],['o_e','bone'],['u_e','cube']]},
-  {id:'pairs',name:'Vowel Pairs',icon:'🌈',desc:'Two vowels walking together',
-   c1:'#16b364',c2:'#a8e34d',glow:'rgba(22,179,100,.55)',
-   items:[['ai','rain'],['ay','play'],['ea','sea'],['ee','tree'],['ie','pie'],['oa','boat'],['oo','moon'],
-          ['ou','cloud'],['ow','cow'],['oi','coin'],['oy','boy'],['au','sauce'],['aw','saw'],['ew','new']]},
-  {id:'blends',name:'Blends',icon:'🚀',desc:'Two consonants, both sounds heard',
-   c1:'#fb8b24',c2:'#f7c948',glow:'rgba(251,139,36,.55)',
-   items:[['bl','blue'],['cl','clock'],['fl','flag'],['gl','glue'],['pl','plane'],['sl','sleep'],['br','bread'],
-          ['cr','crab'],['dr','drum'],['fr','frog'],['gr','grass'],['pr','prize'],['tr','tree'],['sc','scarf'],
-          ['sk','skip'],['sm','smile'],['sn','snake'],['sp','spoon'],['st','star'],['sw','swim'],['tw','twin']]}
-].map(s=>({...s,items:s.items.map(x=>Array.isArray(x)?{label:x[0],word:x[1]}:x)}));
+  ['Yy','yo-yo'],['Zz','zebra']
+];
 
-const PH_KEY='kg-phonics-links-v1';
-let phLinks={};
-try{const p=JSON.parse(localStorage.getItem(PH_KEY)||'{}');if(p&&typeof p==='object')phLinks=p}catch(e){}
-const phSave=()=>{try{localStorage.setItem(PH_KEY,JSON.stringify(phLinks))}catch(e){}};
-const phKey=(set,label)=>set+'|'+label;
-const phSet=id=>PH_SETS.find(s=>s.id===id);
-// pages that ship with the site: every alphabet letter already has its own game
-const phDefault=(set,label)=>{
-  if(set!=='alphabet'||!label)return '';
-  const ch=String(label).charAt(0).toLowerCase();
-  if(!/^[a-z]$/.test(ch))return '';
-  return 'phonics/alphabet/letter_'+ch+'.html';
+const PH_SETS = [
+  {
+    id: 'alphabet', name: 'Alphabets', badge: 'Aa',
+    desc: 'Say the letter name, then its sound',
+    pMain: '#7c3aed', pAccent: '#a78bfa', pGlow: 'rgba(124, 58, 237, .55)', pDeep: '#4c1d95',
+    items: PH_LETTERS
+  },
+  {
+    id: 'short', name: 'Short Vowels', badge: 'a e i',
+    desc: 'a, e, i, o, u — the short vowel sounds',
+    pMain: '#ff4d5e', pAccent: '#ff9a44', pGlow: 'rgba(255, 77, 94, .55)', pDeep: '#b51e2f',
+    items: [['a','apple'],['e','egg'],['i','igloo'],['o','octopus'],['u','umbrella']]
+  },
+  {
+    id: 'long', name: 'Long Vowels', badge: 'a_e',
+    desc: 'Magic e — the vowel says its name',
+    pMain: '#2f7cf6', pAccent: '#38d6f0', pGlow: 'rgba(47, 124, 246, .55)', pDeep: '#164ca8',
+    items: [['a_e','cake'],['e_e','these'],['i_e','bike'],['o_e','bone'],['u_e','cube']]
+  },
+  {
+    id: 'pairs', name: 'Vowel Pairs', badge: 'ee',
+    desc: 'Two vowels walking together',
+    pMain: '#16b364', pAccent: '#6cd94f', pGlow: 'rgba(22, 179, 100, .55)', pDeep: '#0d7340',
+    items: [
+      ['ai','rain'],['ay','play'],['ea','sea'],['ee','tree'],['ie','pie'],['oa','boat'],['oo','moon'],
+      ['ou','cloud'],['ow','cow'],['oi','coin'],['oy','boy'],['au','sauce'],['aw','saw'],['ew','new']
+    ]
+  },
+  {
+    id: 'blends', name: 'Blends', badge: 'bl',
+    desc: 'Two consonants, both sounds heard',
+    pMain: '#fb8b24', pAccent: '#f7c948', pGlow: 'rgba(251, 139, 36, .55)', pDeep: '#a85104',
+    items: [
+      ['bl','blue'],['cl','clock'],['fl','flag'],['gl','glue'],['pl','plane'],['sl','sleep'],['br','bread'],
+      ['cr','crab'],['dr','drum'],['fr','frog'],['gr','grass'],['pr','prize'],['tr','tree'],['sc','scarf'],
+      ['sk','skip'],['sm','smile'],['sn','snake'],['sp','spoon'],['st','star'],['sw','swim'],['tw','twin']
+    ]
+  }
+].map(s => ({ ...s, items: s.items.map(x => Array.isArray(x) ? { label: x[0], word: x[1] } : x) }));
+
+let phLinks = {};
+try {
+  const p = JSON.parse(localStorage.getItem(PH_KEY) || '{}');
+  if (p && typeof p === 'object') phLinks = p;
+} catch (e) {}
+
+const phSave = () => { try { localStorage.setItem(PH_KEY, JSON.stringify(phLinks)); } catch (e) {} };
+const phKey = (set, label) => set + '|' + label;
+const phSet = id => PH_SETS.find(s => s.id === id);
+const phDefault = (set, label) => {
+  if (set !== 'alphabet' || !label) return '';
+  const ch = String(label).charAt(0).toLowerCase();
+  if (!/^[a-z]$/.test(ch)) return '';
+  return 'phonics/alphabet/letter_' + ch + '.html';
 };
-const phLinkOf=(set,label)=>safeLink(phLinks[phKey(set,label)]||'')||phDefault(set,label);
-let phEdit=false, phCurrent=null;
+const phLinkOf = (set, label) => safeLink(phLinks[phKey(set, label)] || '') || phDefault(set, label);
 
-function renderPhonics(){
-  $('#ph-grid').innerHTML=PH_SETS.map((s,i)=>{
-    const linked=s.items.filter(it=>phLinkOf(s.id,it.label)).length;
-    const samples=s.items.slice(0,5).map(it=>`<span class="ph-sample">${esc(it.label)}</span>`).join('')
-      +(s.items.length>5?`<span class="ph-sample">+${s.items.length-5}</span>`:'');
-    return `<button class="ph-card" type="button" data-phset="${s.id}"
-        style="--p1:${s.c1};--p2:${s.c2};--pg:${s.glow};animation-delay:${(i*.06).toFixed(2)}s">
-      <span class="ph-ico" aria-hidden="true">${s.icon}</span>
-      <span class="ph-name display">${esc(s.name)}</span>
-      <span class="ph-desc">${esc(s.desc)}</span>
-      <span class="ph-samples">${samples}</span>
-      <span class="ph-count">${s.items.length} ${s.items.length===1?'sound':'sounds'}${linked?` · ${linked} page${linked>1?'s':''}`:''}</span>
-    </button>`}).join('');
-}
-function openPhonics(){renderPhonics();show('phonics')}
-function openPhSet(id){
-  const s=phSet(id);if(!s)return;
-  phCurrent=id;phEdit=false;
-  $('#set-title').textContent=s.name;
-  $('#set-desc').textContent=s.desc;
-  const root=$('#phonics-set');
-  root.style.setProperty('--c1',s.c1);root.style.setProperty('--c2',s.c2);root.style.setProperty('--glow',s.glow);
-  renderPhSet();show('phonics-set');
-}
-function renderPhSet(){
-  const s=phSet(phCurrent);if(!s)return;
-  $('#set-grid').innerHTML=s.items.map(it=>{
-    const link=phLinkOf(s.id,it.label);
-    return `<button class="tile${link?' linked':''}" type="button" data-phitem="${esc(it.label)}">
-      ${phEdit?`<span class="dot" aria-hidden="true">${link?'✎':'＋'}</span>`:''}
-      <b>${esc(it.label)}</b><em>${esc(it.word||'')}</em></button>`}).join('');
-  const btn=$('#set-edit');
-  btn.textContent=phEdit?'✓ Done':'⚙ Edit pages';
-  btn.classList.toggle('on',phEdit);
-  btn.title=phEdit?'Tap a card to add or change its page':'Put a page or a game behind each sound';
-}
-$('#phonics-bar').addEventListener('click',openPhonics);
-$('#ph-back').addEventListener('click',()=>show('dashboard'));
-$('#set-back').addEventListener('click',openPhonics);
-$('#ph-grid').addEventListener('click',e=>{const b=e.target.closest('[data-phset]');if(b)openPhSet(b.dataset.phset)});
-$('#set-edit').addEventListener('click',()=>{phEdit=!phEdit;renderPhSet()});
-$('#set-grid').addEventListener('click',e=>{
-  const t=e.target.closest('[data-phitem]');if(!t)return;
-  const s=phSet(phCurrent),label=t.dataset.phitem,k=phKey(s.id,label);
-  const item=s.items.find(i=>i.label===label)||{};
-  if(phEdit){
-    const cur=phLinks[k]||phDefault(s.id,label);
-    const v=prompt(`Page link for “${label}”${item.word?' ('+item.word+')':''}\n\nPaste a web address or a file name. Leave it empty to remove the page.`,cur);
-    if(v===null)return;
-    const clean=safeLink(v);
-    if(clean)phLinks[k]=clean;else delete phLinks[k];
-    phSave();renderPhSet();toast(clean?`Page added for ${label} ✓`:`Page removed for ${label}`);
+let phEdit = false;
+let phCurrent = null;
+
+function speakPhonics(setId, label, word, tileEl) {
+  if (!('speechSynthesis' in window)) {
+    toast(`${label} — ${word}`);
     return;
   }
-  const link=phLinkOf(s.id,label);
-  if(link){location.href=link;return}
-  toast(`No page for “${label}” yet — tap ⚙ Edit pages to add one`);
-});
-
-/* ---------- events ---------- */
-$('#class-grid').addEventListener('click',e=>{const c=e.target.closest('.class-card');if(c)openClass(c.dataset.class)});
-$('#home-btn').addEventListener('click',()=>show('dashboard'));
-document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||document.activeElement.tagName==='INPUT')return;
-  if($('#pick').classList.contains('active')){show('classroom');return}
-  if($('#phonics-set').classList.contains('active')){openPhonics();return}
-  if($('#phonics').classList.contains('active')||currentClass)show('dashboard');
-});
-$('#due-input').addEventListener('change',e=>{state[currentClass].due=e.target.value;save();renderClass()});
-$('#add-btn').addEventListener('click',addTask);
-$('#link-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
-$('#task-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
-$('#tasks').addEventListener('click',e=>{
-  const del=e.target.closest('[data-del]');
-  if(del){
-    if(confirm('Delete this homework?')){
-      state[currentClass].tasks=state[currentClass].tasks.filter(t=>t.id!==del.dataset.del);save();renderClass();
+  try {
+    window.speechSynthesis.cancel();
+    let phrase = word || label;
+    if (setId === 'alphabet' && label) {
+      phrase = `${label.charAt(0)}, ${word}`;
+    } else if (setId === 'short' && word) {
+      phrase = `${label}, as in ${word}`;
+    } else if (setId === 'long' && word) {
+      phrase = `${label.charAt(0)}, as in ${word}`;
+    } else if (word) {
+      phrase = word;
     }
+    const utter = new SpeechSynthesisUtterance(phrase);
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    if (tileEl) {
+      document.querySelectorAll('.tile-card.speaking').forEach(el => el.classList.remove('speaking'));
+      tileEl.classList.add('speaking');
+      utter.onend = () => tileEl.classList.remove('speaking');
+      utter.onerror = () => tileEl.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    toast(`${label} — ${word}`);
+  }
+}
+
+function renderPhonics() {
+  $('#ph-grid').innerHTML = PH_SETS.map((s, i) => {
+    const linked = s.items.filter(it => phLinkOf(s.id, it.label)).length;
+    const samples = s.items.slice(0, 3).map(it => `<span class="ph-sample">${esc(it.label)}</span>`).join('')
+      + (s.items.length > 3 ? `<span class="ph-sample">+${s.items.length - 3}</span>` : '');
+    return `<button class="ph-card" type="button" data-phset="${esc(s.id)}"
+      style="--p-main:${s.pMain};--p-accent:${s.pAccent};--p-glow:${s.pGlow};--p-deep:${s.pDeep};animation-delay:${(i * 0.05).toFixed(2)}s">
+      <span class="ph-badge" aria-hidden="true">${esc(s.badge)}</span>
+      <h2 class="ph-name">${esc(s.name)}</h2>
+      <p class="ph-desc">${esc(s.desc)}</p>
+      <div class="ph-samples">${samples}</div>
+      <div class="ph-count">
+        <span>${s.items.length} sounds</span>
+        ${linked ? `<span class="ph-linked-dot">${linked} linked</span>` : `<span>Audio ready</span>`}
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function openPhonics() {
+  renderPhonics();
+  show('phonics');
+}
+
+function openPhSet(id) {
+  const s = phSet(id);
+  if (!s) return;
+  phCurrent = id;
+  phEdit = false;
+  const root = $('#phonics-set');
+  root.style.setProperty('--p-main', s.pMain);
+  root.style.setProperty('--p-accent', s.pAccent);
+  root.style.setProperty('--p-glow', s.pGlow);
+  root.style.setProperty('--p-deep', s.pDeep);
+  $('#set-badge').textContent = s.badge;
+  $('#set-title').textContent = s.name;
+  $('#set-desc').textContent = s.desc;
+  renderPhSet();
+  show('phonics-set');
+}
+
+function renderPhSet() {
+  const s = phSet(phCurrent);
+  if (!s) return;
+  $('#set-edit').classList.toggle('active-toggle', phEdit);
+  $('#set-edit-label').textContent = phEdit ? 'Done editing' : 'Edit pages';
+  $('#set-hint').textContent = phEdit
+    ? 'Tap any card to add or change its link'
+    : 'Tap the speaker to hear · tap a linked card to play';
+
+  $('#set-grid').innerHTML = s.items.map(it => {
+    const link = phLinkOf(s.id, it.label);
+    return `<div class="tile-card${link ? ' linked' : ''}${phEdit ? ' edit-mode' : ''}" role="button" tabindex="0" data-phitem="${esc(it.label)}" aria-label="${esc(it.label)} ${esc(it.word || '')}">
+      ${link ? `<span class="tile-link-flag" title="Activity page linked" aria-hidden="true"></span>` : ''}
+      ${phEdit
+        ? `<span class="tile-edit-flag" aria-hidden="true">${link ? EDIT_SVG : PLUS_SVG}</span>`
+        : `<button type="button" class="tile-speak" data-speak="${esc(it.label)}" data-word="${esc(it.word || '')}" aria-label="Hear ${esc(it.label)}, ${esc(it.word || '')}" title="Listen">${SPEAKER_SVG}</button>`}
+      <span class="tile-label">${esc(it.label)}</span>
+      <span class="tile-word">${esc(it.word || '')}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Events ---------- */
+$('#brand-home').addEventListener('click', () => show('dashboard'));
+$('#class-grid').addEventListener('click', e => {
+  const c = e.target.closest('[data-class]');
+  if (c) openClass(c.dataset.class);
+});
+$('#home-btn').addEventListener('click', () => show('dashboard'));
+$('#phonics-open-btn').addEventListener('click', openPhonics);
+$('#ps-quick').addEventListener('click', e => {
+  const b = e.target.closest('[data-quick-ph]');
+  if (b) openPhSet(b.dataset.quickPh);
+});
+$('#ph-back').addEventListener('click', () => show('dashboard'));
+$('#set-back').addEventListener('click', openPhonics);
+$('#ph-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-phset]');
+  if (b) openPhSet(b.dataset.phset);
+});
+$('#set-edit').addEventListener('click', () => {
+  phEdit = !phEdit;
+  renderPhSet();
+});
+
+function handlePhTileActivation(tile) {
+  const s = phSet(phCurrent);
+  const label = tile.dataset.phitem;
+  const item = s.items.find(i => i.label === label);
+  if (!item) return;
+  if (phEdit) {
+    openLinkModal(s, item);
     return;
   }
-  const manage=e.target.closest('[data-manage]');
-  if(manage){openPick(manage.dataset.manage,'manage');return}
-  const open=e.target.closest('[data-open-btn]')||e.target.closest('[data-open]');
-  if(open){openPick(open.dataset.openBtn||open.dataset.open,'play')}
-});
-$('#reset-all-btn').addEventListener('click',()=>{
-  if(!confirm(`Remove ALL homework for ${currentClass} class?`))return;
-  state[currentClass].tasks=[];
-  if(currentClass==='Jupiter')state._seedCleared=true;
-  save();renderClass();
-});
-$('#copy-btn').addEventListener('click',()=>copyText(parentMessage()).then(ok=>toast(ok?'Copied! Paste it to the parents 📋':'Could not copy — try again')));
+  const link = phLinkOf(s.id, label);
+  if (link) {
+    location.href = link;
+    return;
+  }
+  speakPhonics(s.id, label, item.word, tile);
+  toast(`“${label}” — ${item.word} (no game page linked yet)`);
+}
 
+$('#set-grid').addEventListener('click', e => {
+  const speakBtn = e.target.closest('[data-speak]');
+  if (speakBtn) {
+    e.stopPropagation();
+    const tile = speakBtn.closest('[data-phitem]');
+    speakPhonics(phCurrent, speakBtn.dataset.speak, speakBtn.dataset.word, tile);
+    return;
+  }
+  const tile = e.target.closest('[data-phitem]');
+  if (tile) handlePhTileActivation(tile);
+});
+
+$('#set-grid').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const tile = e.target.closest('[data-phitem]');
+  if (!tile || e.target.closest('[data-speak]')) return;
+  e.preventDefault();
+  handlePhTileActivation(tile);
+});
+
+$('#due-input').addEventListener('change', e => {
+  state[currentClass].due = e.target.value;
+  save();
+  renderClass();
+});
+$('.due-control').addEventListener('click', () => {
+  const inp = $('#due-input');
+  if (typeof inp.showPicker === 'function') {
+    try { inp.showPicker(); } catch (err) {}
+  }
+});
+
+$('#add-form').addEventListener('submit', e => {
+  e.preventDefault();
+  addTask();
+});
+
+$('#tasks').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    const id = del.dataset.del;
+    const task = state[currentClass].tasks.find(t => t.id === id);
+    openConfirm({
+      title: 'Delete this homework?',
+      message: task ? `“${task.text}” will be removed from ${currentClass} Class.` : 'This homework task will be removed.',
+      okText: 'Delete',
+      danger: true,
+      onConfirm: () => {
+        state[currentClass].tasks = state[currentClass].tasks.filter(t => t.id !== id);
+        save();
+        renderClass();
+        toast('Homework deleted.');
+      }
+    });
+    return;
+  }
+  const manage = e.target.closest('[data-manage]');
+  if (manage) {
+    e.stopPropagation();
+    openPick(manage.dataset.manage, 'manage');
+    return;
+  }
+  const open = e.target.closest('[data-open-btn]') || e.target.closest('[data-open]');
+  if (open) {
+    openPick(open.dataset.openBtn || open.dataset.open, 'play');
+  }
+});
+
+$('#reset-all-btn').addEventListener('click', () => {
+  openConfirm({
+    title: `Reset ${currentClass} homework?`,
+    message: `All ${state[currentClass].tasks.length} homework tasks and check-ins in ${currentClass} Class will be removed.`,
+    okText: 'Reset all',
+    danger: true,
+    onConfirm: () => {
+      state[currentClass].tasks = [];
+      if (currentClass === 'Jupiter') state._seedCleared = true;
+      save();
+      renderClass();
+      toast(`Cleared ${currentClass} homework.`);
+    }
+  });
+});
+
+$('#copy-btn').addEventListener('click', () => {
+  copyText(parentMessage()).then(ok =>
+    toast(ok ? 'Copied! Ready to paste for parents.' : 'Could not copy — please try again.')
+  );
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('#link-modal').classList.contains('open')) { closeLinkModal(); return; }
+  if ($('#confirm-modal').classList.contains('open')) { closeConfirm(); return; }
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if ($('#pick').classList.contains('active')) { show('classroom'); return; }
+  if ($('#phonics-set').classList.contains('active')) { openPhonics(); return; }
+  if ($('#phonics').classList.contains('active') || currentClass) show('dashboard');
+});
+
+/* ---------- Twinkling Stars ---------- */
+(function initStars() {
+  const wrap = $('#stars');
+  if (!wrap) return;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 85; i++) {
+    const star = document.createElement('span');
+    star.className = 'star';
+    const size = (Math.random() * 2.2 + 1).toFixed(1);
+    star.style.cssText = `width:${size}px;height:${size}px;left:${(Math.random() * 100).toFixed(2)}%;top:${(Math.random() * 100).toFixed(2)}%;animation-delay:${(Math.random() * 3).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 2.6).toFixed(2)}s`;
+    frag.appendChild(star);
+  }
+  wrap.appendChild(frag);
+})();
+
+/* ---------- Boot & Deep Links ---------- */
 save();
 renderDashboard();
-// Deep link: a game's "Back to homework" button opens this page as .../index.html?class=Jupiter
-// A phonics page returns to its own list with .../index.html?phonics=alphabet
 (() => {
-  const params=new URLSearchParams(location.search);
-  const q=(params.get('class')||location.hash.replace('#','')).trim();
-  if(q){
-    const hit=CLASSES.find(c=>c.name.toLowerCase()===q.toLowerCase());
-    if(hit){openClass(hit.name);return}
+  const params = new URLSearchParams(location.search);
+  const q = (params.get('class') || location.hash.replace('#', '')).trim();
+  if (q) {
+    const hit = CLASSES.find(c => c.name.toLowerCase() === q.toLowerCase());
+    if (hit) { openClass(hit.name); return; }
   }
-  const phq=(params.get('phonics')||'').trim();
-  if(phq&&phSet(phq))openPhSet(phq);
+  const phq = (params.get('phonics') || '').trim();
+  if (phq && phSet(phq)) openPhSet(phq);
 })();
 </script>
 </body>
