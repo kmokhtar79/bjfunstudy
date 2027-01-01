@@ -650,6 +650,29 @@
     box-shadow: 0 2px 0 #b87e00;
   }
 
+  .sayrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .sayrow .saybtn {
+    margin-top: 0;
+  }
+
+  .saybtn.alt {
+    color: #ffffff;
+    background: linear-gradient(125deg, var(--p-accent), var(--p-main));
+    box-shadow: 0 5px 0 var(--p-deep), 0 10px 20px -10px var(--p-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .saybtn.alt:active {
+    box-shadow: 0 2px 0 var(--p-deep);
+  }
+
   .lnav {
     display: flex;
     gap: 10px;
@@ -1405,6 +1428,212 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* ============ Hidden picture game (adopted page) ============ */
+  #game { justify-content: center; }
+  #card { flex: 0 0 auto; min-height: min(620px, calc(100vh - 140px)); min-height: min(620px, calc(100dvh - 140px)); }
+
+  #mute { cursor: pointer; font-size: 17px; line-height: 1; padding: 6px 12px; }
+
+  .dots.dense { gap: 4px; }
+  .dots.dense .dot { width: 9px; height: 9px; }
+
+  .card.p1 { --accent-part: var(--mars-1); --accent-part-2: var(--mars-2); }
+  .card.p2 { --accent-part: var(--venus-1); --accent-part-2: var(--venus-2); }
+  .card.p3 { --accent-part: var(--jupiter-1); --accent-part-2: var(--jupiter-2); }
+  .card.p4 { --accent-part: var(--p-main); --accent-part-2: var(--p-accent); }
+  .card.p5 { --accent-part: var(--mars-1); --accent-part-2: var(--mars-2); }
+  .card.p6 { --accent-part: var(--venus-1); --accent-part-2: var(--venus-2); }
+
+  /* Part 1 · Reveal */
+  .rv-board {
+    --w: min(100%, 44vh, 520px);
+    --w: min(100%, 44dvh, 520px);
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border: 5px solid var(--p-deep);
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    container-type: inline-size;
+  }
+
+  .rv-board img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .rv-board.play img { visibility: visible; }
+
+  .rv-tiles {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    perspective: 900px;
+  }
+
+  .rv-tile {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: var(--p-main);
+    box-shadow: 0 0 0 1px var(--p-main), inset 0 0 0 3px var(--p-accent);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 11vmin, 76px);
+    font-size: clamp(30px, 18cqw, 76px);
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.45s ease, opacity 0.45s ease, filter 0.15s ease;
+  }
+
+  .rv-tile:nth-child(1) { border-top-left-radius: 17px; }
+  .rv-tile:nth-child(3) { border-top-right-radius: 17px; }
+  .rv-tile:nth-child(7) { border-bottom-left-radius: 17px; }
+  .rv-tile:nth-child(9) { border-bottom-right-radius: 17px; }
+
+  .rv-tile span { display: block; pointer-events: none; }
+  .rv-tile:hover:not(:disabled) { filter: brightness(1.12); }
+  .rv-tile:active:not(:disabled) { transform: scale(0.96); }
+  .rv-tile:disabled { cursor: default; }
+
+  .rv-tile.open {
+    transform: rotateY(90deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rv-check { align-self: center; margin-top: 12px; }
+  .card.p1 .feedback { font-size: clamp(30px, 8vmin, 56px); min-height: 56px; }
+
+  /* Part 2 · Choose */
+  .ch-word {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 10vmin, 76px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .ch-say { align-self: center; margin: 10px 0 clamp(18px, 4vh, 32px); }
+
+  .ch-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; width: 100%; }
+
+  .ch-pic {
+    grid-column: span 4;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 8px;
+    background: #fff;
+    border: 4px solid #e6e0f5;
+    border-radius: 22px;
+    box-shadow: 0 6px 0 #dcd4ee;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.16s ease;
+  }
+
+  .ch-pic img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+  .ch-pic:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--p-accent); }
+  .ch-pic:active:not(:disabled) { transform: translateY(2px); }
+  .ch-pic:disabled { cursor: default; }
+
+  @media (max-height: 760px) {
+    .ch-word { font-size: 48px; }
+    .ch-say { min-height: 44px; margin: 6px 0 14px; }
+  }
+
+  /* Part 3 · What's missing? */
+  .ms-strip, .ms-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+  .ms-words { margin-top: 14px; }
+
+  .ms-slot {
+    width: calc((100% - 40px) / 5);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    background: #fff;
+    border: 3px solid #e6e0f5;
+    border-radius: 18px;
+  }
+
+  .ms-slot img { width: 100%; height: 100%; object-fit: contain; min-height: 0; pointer-events: none; }
+
+  .ms-slot.gap {
+    background: #fff7d6;
+    border: 3px dashed #f5c542;
+    color: #c85f00;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 9vmin, 72px);
+    font-weight: 700;
+  }
+
+  .ms-slot.yes { border-color: var(--ok); background: #ecfcf3; }
+
+  .ms-btn {
+    min-height: 54px;
+    padding: 8px 18px;
+    background: #fff;
+    border: 3px solid #e6e0f5;
+    border-radius: 18px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(19px, 3.4vmin, 28px);
+    font-weight: 700;
+    box-shadow: 0 5px 0 #dcd4ee;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.16s ease;
+  }
+
+  .ms-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--p-accent); }
+  .ms-btn:disabled { cursor: default; }
+
+  @media (max-width: 580px) { .ms-slot { width: calc((100% - 20px) / 3); } }
+
+  /* Part 4 · Match */
+  .mt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px clamp(16px, 6vw, 56px);
+    width: min(100%, 460px);
+    margin: 0 auto;
+  }
+
+  .mt {
+    height: clamp(88px, 15vh, 132px);
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    background: #fff;
+    border: 3px solid #e6e0f5;
+    border-radius: 20px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(19px, 3.4vmin, 28px);
+    font-weight: 700;
+    box-shadow: 0 5px 0 #dcd4ee;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .mt img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+  .mt[data-kind="w"] { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .mt b { color: #e53852; }
+  .mt.sel { border-color: #fb8b24; background: #fff8eb; box-shadow: 0 0 0 4px rgba(251, 139, 36, 0.28); }
+  .mt:disabled { cursor: default; }
+
 </style>
 </head>
 <body>
@@ -1425,7 +1654,7 @@
     <div class="hero-tile" aria-hidden="true"><span>L</span><span>l</span></div>
     <div>
       <h1 id="start-title">Letter L l</h1>
-      <p class="sub">First learn the “l” words, then play four quick phonics games!</p>
+      <p class="sub">First learn the “l” words, then play six quick phonics games!</p>
     </div>
     <div class="preview" id="preview"></div>
     <div class="start-actions">
@@ -1469,6 +1698,7 @@
         <div class="dots" id="dots" aria-hidden="true"></div>
         <div class="mbar" aria-hidden="true"><i id="gmbar"></i></div>
       </div>
+      <button class="pill" id="mute" type="button" aria-label="Sound on or off">🔊</button>
       <div class="pill gold" id="score" aria-label="Score">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span id="scoreNum">0</span>
@@ -1549,25 +1779,33 @@ const STRIP = ["lick", "lion", "lie", "lake", "lollipop"];
 
 const PARTS = {
  "1": {
-  "label": "Part 1 · Circle",
-  "q": "Circle the picture that begins with “l”.",
-  "praise": "begins with <b class=\"la\">l</b>!"
+  "label": "Part 1 · Reveal",
+  "q": "What’s the hidden picture?"
  },
  "2": {
-  "label": "Part 2 · Look and circle",
-  "q": "Which word is it?"
+  "label": "Part 2 · Choose",
+  "q": "Tap the right picture"
  },
  "3": {
   "label": "Part 3 · What’s missing?",
   "q": "Look! Which one is missing?"
  },
  "4": {
-  "label": "Part 4 · Look and match",
-  "q": "Tap a picture, then tap its word."
+  "label": "Part 4 · Match",
+  "q": "Tap a picture, then tap its word"
+ },
+ "5": {
+  "label": "Part 5 · Circle",
+  "q": "Circle the picture that begins with “l”.",
+  "praise": "begins with <b class=\"la\">l</b>!"
+ },
+ "6": {
+  "label": "Part 6 · Look and circle",
+  "q": "Which word is it?"
  }
 };
 
-const ROUNDS = [
+const BASE_ROUNDS = [
  {
   "part": 1,
   "pics": [
@@ -1678,7 +1916,7 @@ const ROUNDS = [
 ];
 
 const $ = id => document.getElementById(id);
-let idx = 0, score = 0, mistakes = 0, answered = false, unlocked = false, sel = null, matched = 0;
+let idx = 0, score = 0, mistakes = 0, answered = false, unlocked = false, sel = null, matched = 0, muted = false;
 const shuffle = a => {
   a = a.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -1766,6 +2004,7 @@ function confettiLoop() {
 /* ----- sound effects (no files needed) ----- */
 let ctx;
 function tone(freq, dur, type, when = 0) {
+  if (muted) return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -1819,6 +2058,7 @@ function stopSpeech() {
   try { speechSynthesis.cancel(); } catch (e) {}
 }
 function speak(text) {
+  if (muted) return;
   try {
     if (!('speechSynthesis' in window)) return;
     const u = new SpeechSynthesisUtterance(text);
@@ -1829,6 +2069,7 @@ function speak(text) {
 }
 function say(text) {
   stopSpeech();
+  if (muted) return;
   const name = CLIPS[String(text).toLowerCase()];
   if (!name) { speak(text); return; }
   let fell = false;
@@ -1844,6 +2085,7 @@ function say(text) {
 let chantToken = 0;
 function sayAwait(text) {
   return new Promise(res => {
+    if (muted) { res(); return; }
     const name = CLIPS[String(text).toLowerCase()];
     let done = false;
     const finish = () => { if (!done) { done = true; res(); } };
@@ -1860,6 +2102,7 @@ function sayAwait(text) {
 }
 function ttsAwait(text) {
   return new Promise(res => {
+    if (muted) { res(); return; }
     if (!('speechSynthesis' in window)) { res(); return; }
     try {
       const u = new SpeechSynthesisUtterance(text);
@@ -1870,6 +2113,40 @@ function ttsAwait(text) {
       setTimeout(res, 6000);
     } catch (e) { res(); }
   });
+}
+function soundAwait() {
+  return new Promise(res => {
+    if (muted) { res(); return; }
+    let done = false;
+    const finish = () => { if (!done) { done = true; res(); } };
+    try {
+      const a = new Audio('audio/' + LOWER + '-sound.wav');
+      curAudio = a;
+      a.addEventListener('ended', finish);
+      a.addEventListener('error', finish);
+      const pr = a.play(); if (pr && pr.catch) pr.catch(finish);
+      setTimeout(finish, 2500);
+    } catch (e) { finish(); }
+  });
+}
+async function chantSound() {
+  chantToken++;
+  stopSpeech();
+  const aa = document.querySelector('#lbody .aa');
+  if (aa) aa.classList.add('teeter');
+  await soundAwait();
+  if (aa) aa.classList.remove('teeter');
+}
+async function chantIntro() {
+  chantToken++;
+  const my = chantToken;
+  stopSpeech();
+  const aa = document.querySelector('#lbody .aa');
+  if (aa) aa.classList.add('teeter');
+  await sayAwait('Letter ' + LETTER);
+  if (my !== chantToken) return;
+  await soundAwait();
+  if (aa) aa.classList.remove('teeter');
 }
 async function chantLetter() {
   chantToken++;
@@ -1913,7 +2190,10 @@ function renderLearn(doSpeak) {
       `<div class="aa"><span class="la">${LETTER}</span><span class="la">${LOWER}</span></div>` +
       `<button class="lpic small" type="button" data-chant="letter" aria-label="Hear letter ${LETTER}"><img src="${IMG[STRIP[0]]}" alt="${WORDS[STRIP[0]]}"></button>` +
       `<div class="chant"><span class="la">${LETTER}</span> · <span class="la">${LOWER}</span> · ${WORDS[STRIP[0]]}</div>` +
-      `<button class="saybtn" type="button" data-chant="letter">${SPEAKER_SVG}<span>Say it</span></button>`;
+      `<div class="sayrow">` +
+      `<button class="saybtn" type="button" data-chant="letter">${SPEAKER_SVG}<span>Say it</span></button>` +
+      `<button class="saybtn alt" type="button" data-chant="sound" aria-label="Hear the sound of letter ${LETTER}">${SPEAKER_SVG}<span>Sound</span></button>` +
+      `</div>`;
   } else {
     const sayText = WORDS[it.k];
     $('lbody').innerHTML =
@@ -1927,14 +2207,14 @@ function renderLearn(doSpeak) {
   $('lcount').textContent = (li + 1) + ' / ' + LEARN.length;
   $('lPrev').disabled = li === 0;
   $('lNext').textContent = last ? 'Play games →' : 'Next →';
-  if (doSpeak) { chantToken++; it.letter ? chantLetter() : chantWord(WORDS[it.k]); }
+  if (doSpeak) { it.letter ? chantIntro() : chantWord(WORDS[it.k]); }
 }
 
 $('lbody').addEventListener('click', e => {
   const b = e.target.closest('[data-chant]'); if (!b) return;
   unlock();
   const it = LEARN[li];
-  if (b.dataset.chant === 'letter') chantLetter(); else chantWord(WORDS[it.k]);
+  if (b.dataset.chant === 'letter') chantLetter(); else if (b.dataset.chant === 'sound') chantSound(); else chantWord(WORDS[it.k]);
 });
 function startLearn() { unlock(); li = 0; show('learn'); renderLearn(true); }
 $('btnLearn').addEventListener('click', startLearn);
@@ -1942,7 +2222,24 @@ $('lPrev').addEventListener('click', () => { if (li > 0) { li--; renderLearn(tru
 $('lNext').addEventListener('click', () => { unlock(); if (li < LEARN.length - 1) { li++; renderLearn(true); } else startGames(); });
 
 /* ----- game rounds ----- */
+const HIDDEN = STRIP.slice(0, 3);
+const ALLW = STRIP.slice();
+const ROUNDS = [];
+HIDDEN.forEach(k => ROUNDS.push({ part: 1, hide: k }));
+HIDDEN.forEach(k => ROUNDS.push({ part: 2, word: k, answer: k }));
+ALLW.forEach(k => ROUNDS.push({ part: 3, hide: k, answer: k }));
+(function () {
+  const a = shuffle(ALLW);
+  ROUNDS.push({ part: 4, items: a.slice(0, 3) });
+  ROUNDS.push({ part: 4, items: [a[3], a[4], a[(Math.random() * 3) | 0]] });
+})();
+BASE_ROUNDS.forEach(r => {
+  if (r.part === 1) ROUNDS.push(Object.assign({}, r, { part: 5 }));
+  else if (r.part === 2) ROUNDS.push(Object.assign({}, r, { part: 6 }));
+});
+
 function renderDots() {
+  $('dots').classList.toggle('dense', ROUNDS.length > 16);
   $('dots').innerHTML = ROUNDS.map((_, i) => `<div class="dot ${i === idx ? 'now' : i < idx ? 'ok' : ''}" id="dot${i}"></div>`).join('');
   $('gmbar').style.width = `${Math.round(((idx) / ROUNDS.length) * 100)}%`;
 }
@@ -1962,17 +2259,27 @@ function renderRound() {
 
   let html = '';
   if (r.part === 1) {
-    html = '<div class="pics">' + shuffle(r.pics).map(picBtn).join('') + '</div>';
+    html = '<div class="rv-board" id="rvBoard"><img src="' + IMG[r.hide] + '" alt=""><div class="rv-tiles">' +
+      Array.from({ length: 9 }, (_, i) => '<button class="rv-tile" type="button" data-rv="tile" aria-label="Square ' + (i + 1) + '"><span>' + LOWER + '</span></button>').join('') +
+      '</div></div><button class="bigbtn orange rv-check" type="button" data-rv="check">&#10003; Check</button>';
   } else if (r.part === 2) {
-    html = `<div class="bigpic"><img src="${IMG[r.pic]}" alt="${WORDS[r.pic] || ''}"></div><div class="words">` + shuffle(r.words).map(k => wordBtn(k)).join('') + '</div>';
+    html = '<div class="ch-word">' + W(r.word) + '</div>' +
+      '<button class="saybtn ch-say" type="button" data-say="' + r.word + '">' + SPEAKER_SVG + '<span>Hear it</span></button>' +
+      '<div class="ch-grid">' + shuffle(HIDDEN).map(k => '<button class="ch-pic" type="button" data-key="' + k + '" aria-label="' + WORDS[k] + '"><img src="' + IMG[k] + '" alt="' + WORDS[k] + '"></button>').join('') + '</div>';
   } else if (r.part === 3) {
-    html = '<div class="strip">' + STRIP.map(k => k === r.hide
-        ? `<div class="slot hide" data-slot="${k}"><img src="${IMG.q}" alt="Missing word"></div>`
-        : `<div class="slot"><img src="${IMG[k]}" alt="${WORDS[k]}"></div>`).join('') + '</div>' +
-      '<div class="words">' + shuffle(STRIP).map(k => wordBtn(k, true)).join('') + '</div>';
+    html = '<div class="ms-strip">' + ALLW.map(k => k === r.hide
+        ? '<div class="ms-slot gap" data-slot="' + k + '">?</div>'
+        : '<div class="ms-slot"><img src="' + IMG[k] + '" alt="' + WORDS[k] + '"></div>').join('') + '</div>' +
+      '<div class="ms-words">' + shuffle(ALLW).map(k => '<button class="ms-btn" type="button" data-key="' + k + '">' + W(k) + '</button>').join('') + '</div>';
+  } else if (r.part === 4) {
+    const pics = shuffle(r.items), words = shuffle(r.items);
+    html = '<div class="mt-grid">' + r.items.map((_, i) =>
+      '<button class="mt" type="button" data-kind="p" data-key="' + pics[i] + '" aria-label="' + WORDS[pics[i]] + '"><img src="' + IMG[pics[i]] + '" alt="' + WORDS[pics[i]] + '"></button>' +
+      '<button class="mt" type="button" data-kind="w" data-key="' + words[i] + '">' + W(words[i]) + '</button>').join('') + '</div>';
+  } else if (r.part === 5) {
+    html = '<div class="pics">' + shuffle(r.pics).map(picBtn).join('') + '</div>';
   } else {
-    html = '<div class="match"><div class="mcol">' + r.items.map(k => `<button class="mpic" type="button" data-kind="p" data-key="${k}" aria-label="${WORDS[k]}"><img src="${IMG[k]}" alt="${WORDS[k]}"></button>`).join('') +
-      '</div><div class="mcol">' + shuffle(r.items).map(k => `<button class="mword" type="button" data-kind="w" data-key="${k}">${W(k)}</button>`).join('') + '</div></div>';
+    html = `<div class="bigpic"><img src="${IMG[r.pic]}" alt="${WORDS[r.pic] || ''}"></div><div class="words">` + shuffle(r.words).map(k => wordBtn(k)).join('') + '</div>';
   }
   $('board').innerHTML = html;
   renderDots();
@@ -1983,7 +2290,7 @@ function setDot(good) {
   if (el) el.className = 'dot ' + (good ? 'ok' : 'bad');
   $('gmbar').style.width = `${Math.round(((idx + 1) / ROUNDS.length) * 100)}%`;
 }
-function lockBoard() { $('board').querySelectorAll('button').forEach(b => b.disabled = true); }
+function lockBoard() { $('board').querySelectorAll('button:not([data-say])').forEach(b => b.disabled = true); }
 function showNext() { $('btnNext').classList.add('show'); }
 
 function finishRound(msgHtml, word) {
@@ -1999,36 +2306,64 @@ function finishRound(msgHtml, word) {
 }
 
 $('board').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.disabled || answered) return;
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
   unlock();
+  if (b.dataset.say) { say(WORDS[b.dataset.say]); return; }
+  if (answered) return;
   const r = ROUNDS[idx];
+  if (r.part === 1) { revealTap(b, r); return; }
   if (r.part === 4) { matchTap(b, r); return; }
 
   const key = b.dataset.key;
   if (key === r.answer) {
     lockBoard();
-    $('board').querySelectorAll('button').forEach(x => { if (x !== b) x.classList.add('dim'); });
+    $('board').querySelectorAll('button:not([data-say])').forEach(x => { if (x !== b) x.classList.add('dim'); });
     b.classList.add('right');
-    if (r.part === 1) b.classList.add('circled');
+    if (r.part === 5) b.classList.add('circled');
     if (r.part === 3) {
-      const slot = document.querySelector('.slot.hide');
-      slot.querySelector('img').src = IMG[r.answer];
-      slot.querySelector('img').alt = WORDS[r.answer];
-      slot.classList.remove('hide');
-      slot.classList.add('reveal');
+      const slot = document.querySelector('.ms-slot.gap');
+      if (slot) {
+        slot.innerHTML = '<img src="' + IMG[r.answer] + '" alt="' + WORDS[r.answer] + '">';
+        slot.className = 'ms-slot yes';
+      }
     }
     const msg = r.part === 3
       ? `Yes! It’s <b>${W(key)}</b>!`
-      : `Yes! <b>${W(key)}</b> ${PARTS[1].praise}`;
+      : r.part === 2
+        ? `Yes! <b>${W(key)}</b> — well done!`
+        : `Yes! <b>${W(key)}</b> ${PARTS[5].praise}`;
     finishRound(msg, WORDS[key]);
   } else {
     mistakes++;
     sfxBad();
     b.disabled = true; b.classList.add('wrong', 'dim');
     $('feedback').className = 'feedback bad show';
-    $('feedback').innerHTML = '<span>Not that one — try again!</span>';
+    $('feedback').innerHTML = '<span>Not that one. Try again!</span>';
   }
 });
+
+function revealTap(b, r) {
+  if (b.dataset.rv === 'check') { revealAll(r); return; }
+  if (b.dataset.rv !== 'tile') return;
+  const board = $('rvBoard');
+  if (board) board.classList.add('play');
+  b.classList.add('open');
+  b.disabled = true;
+  sfxTick();
+  if (!$('board').querySelector('.rv-tile:not(.open)')) revealAll(r);
+}
+function revealAll(r) {
+  if (answered) return;
+  const board = $('rvBoard');
+  if (board) board.classList.add('play');
+  $('board').querySelectorAll('.rv-tile').forEach((t, i) => {
+    t.disabled = true;
+    setTimeout(() => t.classList.add('open'), i * 70);
+  });
+  const chk = $('board').querySelector('.rv-check');
+  if (chk) chk.style.display = 'none';
+  finishRound(W(r.hide), WORDS[r.hide]);
+}
 
 function matchTap(b, r) {
   const kind = b.dataset.kind, key = b.dataset.key;
@@ -2051,7 +2386,7 @@ function matchTap(b, r) {
     [first, b].forEach(x => { x.classList.remove('wrong'); void x.offsetWidth; x.classList.add('wrong'); });
     setTimeout(() => [first, b].forEach(x => x.classList.remove('wrong')), 450);
     $('feedback').className = 'feedback bad show';
-    $('feedback').innerHTML = '<span>Not a pair — try again!</span>';
+    $('feedback').innerHTML = '<span>Not a pair. Try again!</span>';
   }
 }
 
@@ -2089,6 +2424,11 @@ function startGames() {
 $('skipLearn').addEventListener('click', startGames);
 $('btnAgain').addEventListener('click', startGames);
 $('btnLearnAgain').addEventListener('click', startLearn);
+$('mute').addEventListener('click', e => {
+  muted = !muted;
+  e.currentTarget.textContent = muted ? '🔇' : '🔊';
+  if (muted) stopSpeech();
+});
 
 /* ----- recording tool (#record) ----- */
 const REC_ITEMS = [
