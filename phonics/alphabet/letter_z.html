@@ -1502,7 +1502,7 @@
   .rv-tile:nth-child(7) { border-bottom-left-radius: 17px; }
   .rv-tile:nth-child(9) { border-bottom-right-radius: 17px; }
 
-  .rv-tile span { display: block; pointer-events: none; }
+  .rv-tile span { display: block; pointer-events: none; animation: tilePop 0.4s backwards; }
   .rv-tile:hover:not(:disabled) { filter: brightness(1.12); }
   .rv-tile:active:not(:disabled) { transform: scale(0.96); }
   .rv-tile:disabled { cursor: default; }
@@ -1513,7 +1513,34 @@
     pointer-events: none;
   }
 
-  .rv-check { align-self: center; margin-top: 12px; }
+  /* Part 1 · Reveal: pointing hand hint, tiles pop in one after another */
+  .rv-hand {
+    position: absolute;
+    left: 47%;
+    top: 57%;
+    width: 21%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+    transform-origin: 44% 4%;
+    transform: rotate(-28deg);
+    filter: drop-shadow(0 6px 6px rgba(20, 10, 60, 0.45));
+    animation: point 0.75s ease-in-out infinite alternate, handin 0.4s 0.6s backwards;
+  }
+
+  @keyframes point {
+    from { transform: rotate(-28deg) translateY(0); }
+    to { transform: rotate(-28deg) translateY(20%); }
+  }
+
+  @keyframes handin {
+    from { opacity: 0; }
+  }
+
+  @keyframes tilePop {
+    from { opacity: 0; transform: scale(0.7); }
+  }
+
   .card.p1 .feedback { font-size: clamp(30px, 8vmin, 56px); min-height: 56px; }
 
   /* Part 2 · Choose */
@@ -1634,7 +1661,86 @@
   .mt.sel { border-color: #fb8b24; background: #fff8eb; box-shadow: 0 0 0 4px rgba(251, 139, 36, 0.28); }
   .mt:disabled { cursor: default; }
 
+
+  /* ===== fit the screen: the panel takes the height that is left, pictures scale inside it ===== */
+  .app:has(#game.active), .app:has(#learn.active) { height: 100vh; height: 100dvh; min-height: 540px; }
+  #game.active, #learn.active { flex: 1 1 0; min-height: 0; }
+  #card { flex: 1 1 0; min-height: 0; max-height: 860px; }
+  #board { container-type: size; }
+  #lbody { min-height: 0; }
+
+  /* one clear progress bar, and a sound button that is easy to tap */
+  #game .dots { display: none; }
+  #game .mbar { display: block; }
+  #mute { min-width: 56px; min-height: 44px; }
+
+  #board .rv-board { --w: min(100cqw, 100cqh, 520px); flex: none; }
+
+  #board .ch-word { font-size: clamp(40px, 12cqh, 76px); }
+  #board .ch-say { min-height: 46px; margin: 6px 0 14px; }
+  #board .ch-grid { --s: min(calc((100cqw - 24px) / 3), calc(100cqh - 160px), 240px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  #board .ch-pic { width: var(--s); height: var(--s); }
+
+  #board .pic { width: min(calc((100cqw - 20px) / 2), calc(100cqh - 20px), 300px); }
+
+  #board .bigpic { width: min(85cqw, calc(100cqh - 140px), 440px); height: min(85cqw, calc(100cqh - 140px), 440px); flex: none; margin-bottom: 18px; }
+  #board .words { gap: 18px; }
+  #board .wordbtn { min-width: min(260px, calc(50cqw - 9px)); min-height: clamp(64px, 16cqh, 104px); border-radius: 24px; font-size: clamp(26px, min(8cqh, 9cqw), 52px); }
+  #board .mt-grid { width: min(100%, 560px); gap: 14px clamp(14px, 5vw, 48px); }
+  #board .mt { height: min(calc((100cqh - 40px) / 3), 180px); font-size: clamp(22px, 5cqh, 34px); }
+
+  #board .ms-slot { width: min(calc((100cqw - 40px) / 5), calc(100cqh - 110px), 170px); }
+  #board .ms-btn { font-size: clamp(21px, 4.5cqh, 30px); }
+
+  @container (max-aspect-ratio: 1/1) {
+    #board .ch-grid { --s: min(calc((100cqw - 12px) / 2), calc((100cqh - 160px) / 2), 210px); }
+  }
+  /* narrow screens: three pictures on top, two below */
+  @container (max-width: 480px) {
+    #board .ms-slot { width: min(calc((100cqw - 20px) / 3), calc((100cqh - 172px) / 2)); }
+    #board .ms-btn { min-height: 48px; padding: 6px 13px; font-size: clamp(19px, 5cqw, 24px); }
+    #board .ms-words { margin-top: 10px; gap: 8px; }
+    #board .ms-strip { max-width: 400px; margin-left: auto; margin-right: auto; }
+  }
+
+  /* short screens: laptops and small phones */
+  @media (max-height: 760px) {
+    .app { gap: 6px; padding-top: 8px; padding-bottom: 10px; }
+    .topbar { margin-bottom: 4px; }
+    .card { padding-top: 16px; padding-bottom: 14px; }
+    .q { margin: 6px 0 8px; font-size: clamp(19px, 3.6vh, 24px); }
+    .game-foot { margin-top: 4px; gap: 4px; }
+    .feedback, .card.p1 .feedback { min-height: 38px; }
+    .card.p1 .feedback { font-size: 34px; }
+    .next { min-height: 46px; padding-top: 8px; padding-bottom: 8px; }
+    .aa { font-size: clamp(64px, 14vh, 108px); }
+    .lword { font-size: clamp(40px, 9vh, 64px); }
+    .lpic { width: 28vh; height: 28vh; }
+    .lpic.small { width: 19vh; height: 19vh; }
+    #lbody { gap: 6px; padding: 2px 0; }
+    .saybtn { min-height: 46px; }
+    .lnav { margin-top: 6px; }
+  }
+
+
+  /* Part 3: countdown; two rows of pictures when there is room */
+  #board .ms-words { gap: 12px 14px; margin-top: 18px; }
+  .game-foot { position: relative; }
+  .ms-count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .ms-count span { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(125deg, var(--gold-1), var(--gold-2)); color: var(--gold-ink); font: 700 46px/1 var(--font-display); animation: pop 0.35s ease; }
+  @container (min-height: 440px) and (min-width: 481px) {
+    #board .ms-strip { --s: min(calc((100cqw - 24px) / 3), calc((100cqh - 170px) / 2), 250px); max-width: calc(3 * var(--s) + 24px); margin-left: auto; margin-right: auto; gap: 12px; }
+    #board .ms-strip .ms-slot { width: var(--s); }
+    #board .ms-btn { min-height: 62px; font-size: 30px; padding: 8px 20px; }
+  }
+  @container (max-width: 480px) {
+    #board .ms-strip .ms-slot { width: min(calc((100cqw - 20px) / 3), calc((100cqh - 172px) / 2)); }
+    #board .ms-words { gap: 9px 10px; margin-top: 10px; }
+    #board .ms-btn { min-height: 46px; padding: 4px 11px; font-size: clamp(18px, 5cqw, 23px); }
+  }
+
 </style>
+<script src="prewarm.js" defer></script>
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
@@ -1776,6 +1882,20 @@ const WORDS = {
 };
 const W = k => '<span class="la">' + WORDS[k][0] + '</span>' + WORDS[k].slice(1);
 const STRIP = ["zigzag", "zoo", "zipper", "zebra", "zip"];
+/* pictures from the letters 1-2 places away, used as wrong answers in Part 5 */
+const NEIGH = {
+  "x": ["box", "ox", "six", "socks", "fix"],
+  "y": ["yam", "yellow", "yell", "yoyo", "yarn"]
+};
+const NEIGH_SHOW = {"yoyo": "yo-yo"};
+const NEIGH_POOL = [];
+Object.keys(NEIGH).forEach(function (L) {
+  NEIGH[L].forEach(function (k) {
+    NEIGH_POOL.push(k);
+    if (!IMG[k]) IMG[k] = "assets/" + L + "-" + k + ".png";
+    if (!WORDS[k]) WORDS[k] = NEIGH_SHOW[k] || k;
+  });
+});
 
 const PARTS = {
  "1": {
@@ -1796,7 +1916,7 @@ const PARTS = {
  },
  "5": {
   "label": "Part 5 · Circle",
-  "q": "Circle the picture that begins with “z”.",
+  "q": "Tap the picture that begins with “z”.",
   "praise": "begins with <b class=\"la\">z</b>!"
  },
  "6": {
@@ -2166,6 +2286,7 @@ async function chantWord(word) {
 }
 
 const SPEAKER_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const HAND_SVG = '<svg class="rv-hand" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 9a6 6 0 0 1 12 0v23a5.5 5.5 0 0 1 11 1a5.5 5.5 0 0 1 10 3a4.5 4.5 0 0 1 7 4v10c0 12-7 19-19 19h-6c-8 0-12-4-16-10L9 43c-3-5 3-10 8-6l5 6z" fill="#fff" stroke="#241a4d" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 32v10M45 33v10M55 36v8" fill="none" stroke="#241a4d" stroke-width="3" stroke-linecap="round"/></svg>';
 const STAR_SVG = (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? '#ffb703' : '#e0daf0'}" stroke="${filled ? '#d98216' : '#c8c0dd'}" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
 /* ----- screens ----- */
@@ -2227,16 +2348,29 @@ const ALLW = STRIP.slice();
 const ROUNDS = [];
 HIDDEN.forEach(k => ROUNDS.push({ part: 1, hide: k }));
 HIDDEN.forEach(k => ROUNDS.push({ part: 2, word: k, answer: k }));
-ALLW.forEach(k => ROUNDS.push({ part: 3, hide: k, answer: k }));
+shuffle(ALLW).forEach(k => ROUNDS.push({ part: 3, hide: k, answer: k }));
 (function () {
   const a = shuffle(ALLW);
   ROUNDS.push({ part: 4, items: a.slice(0, 3) });
   ROUNDS.push({ part: 4, items: [a[3], a[4], a[(Math.random() * 3) | 0]] });
 })();
-BASE_ROUNDS.forEach(r => {
-  if (r.part === 1) ROUNDS.push(Object.assign({}, r, { part: 5 }));
-  else if (r.part === 2) ROUNDS.push(Object.assign({}, r, { part: 6 }));
-});
+(function () {
+  // Part 5: the wrong picture comes from a letter 1 or 2 places away, picked at random
+  const pool = NEIGH_POOL.filter(k => STRIP.indexOf(k) < 0);
+  const used = [];
+  BASE_ROUNDS.filter(r => r.part === 1).forEach(r => {
+    const k = r.answer;
+    let wrong = null;
+    for (let t = 0; t < 40 && !wrong; t++) {
+      const c = pool[(Math.random() * pool.length) | 0];
+      if (c !== k && used.indexOf(c) < 0) wrong = c;
+    }
+    if (!wrong) wrong = pool[(Math.random() * pool.length) | 0];
+    used.push(wrong);
+    ROUNDS.push({ part: 5, pics: [k, wrong], answer: k });
+  });
+})();
+BASE_ROUNDS.forEach(r => { if (r.part === 2) ROUNDS.push(Object.assign({}, r, { part: 6 })); });
 
 function renderDots() {
   $('dots').classList.toggle('dense', ROUNDS.length > 16);
@@ -2247,29 +2381,18 @@ function renderDots() {
 const picBtn = k => `<button class="pic" type="button" data-key="${k}" aria-label="${WORDS[k] || k}"><img src="${IMG[k]}" alt="${WORDS[k] || k}"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="46" ry="42"/></svg></button>`;
 const wordBtn = (k, small) => `<button class="wordbtn${small ? ' small' : ''}" type="button" data-key="${k}">${W(k)}</button>`;
 
-function renderRound() {
-  const r = ROUNDS[idx];
-  answered = false; mistakes = 0; sel = null; matched = 0;
-  $('card').className = 'card p' + r.part;
-  $('stepLabel').textContent = PARTS[r.part].label + ' · ' + (idx + 1) + '/' + ROUNDS.length;
-  $('q').textContent = PARTS[r.part].q;
-  $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
-  $('btnNext').className = 'next';
-  $('btnNext').textContent = idx === ROUNDS.length - 1 ? 'Finish!' : 'Next →';
-
+function roundHtml(r) {
   let html = '';
   if (r.part === 1) {
     html = '<div class="rv-board" id="rvBoard"><img src="' + IMG[r.hide] + '" alt=""><div class="rv-tiles">' +
-      Array.from({ length: 9 }, (_, i) => '<button class="rv-tile" type="button" data-rv="tile" aria-label="Square ' + (i + 1) + '"><span>' + LOWER + '</span></button>').join('') +
-      '</div></div><button class="bigbtn orange rv-check" type="button" data-rv="check">&#10003; Check</button>';
+      Array.from({ length: 9 }, (_, i) => '<button class="rv-tile" type="button" data-rv="tile" aria-label="Square ' + (i + 1) + '"><span style="animation-delay:' + (i * 50) + 'ms">' + LOWER + '</span></button>').join('') +
+      '</div>' + HAND_SVG + '</div>';
   } else if (r.part === 2) {
     html = '<div class="ch-word">' + W(r.word) + '</div>' +
       '<button class="saybtn ch-say" type="button" data-say="' + r.word + '">' + SPEAKER_SVG + '<span>Hear it</span></button>' +
       '<div class="ch-grid">' + shuffle(HIDDEN).map(k => '<button class="ch-pic" type="button" data-key="' + k + '" aria-label="' + WORDS[k] + '"><img src="' + IMG[k] + '" alt="' + WORDS[k] + '"></button>').join('') + '</div>';
   } else if (r.part === 3) {
-    html = '<div class="ms-strip">' + ALLW.map(k => k === r.hide
-        ? '<div class="ms-slot gap" data-slot="' + k + '">?</div>'
-        : '<div class="ms-slot"><img src="' + IMG[k] + '" alt="' + WORDS[k] + '"></div>').join('') + '</div>' +
+    html = '<div class="ms-strip">' + shuffle(ALLW).map(k => '<div class="ms-slot" data-slot="' + k + '"><img src="' + IMG[k] + '" alt="' + WORDS[k] + '"></div>').join('') + '</div>' +
       '<div class="ms-words">' + shuffle(ALLW).map(k => '<button class="ms-btn" type="button" data-key="' + k + '">' + W(k) + '</button>').join('') + '</div>';
   } else if (r.part === 4) {
     const pics = shuffle(r.items), words = shuffle(r.items);
@@ -2281,8 +2404,53 @@ function renderRound() {
   } else {
     html = `<div class="bigpic"><img src="${IMG[r.pic]}" alt="${WORDS[r.pic] || ''}"></div><div class="words">` + shuffle(r.words).map(k => wordBtn(k)).join('') + '</div>';
   }
-  $('board').innerHTML = html;
+  return html;
+}
+
+let peekTimer = 0;
+
+/* Part 3: look at all five, count down 3 seconds under the words, then one turns into "?" */
+function stopPeek() {
+  clearInterval(peekTimer);
+  const old = document.querySelector('.ms-count');
+  if (old) old.remove();
+}
+function peek(r) {
+  const words = $('board').querySelectorAll('.ms-btn');
+  words.forEach(b => b.disabled = true);
+  const num = document.createElement('div');
+  num.className = 'ms-count';
+  num.setAttribute('aria-live', 'polite');
+  $('card').querySelector('.game-foot').appendChild(num);
+  let left = 3;
+  const tick = () => { num.innerHTML = '<span>' + left + '</span>'; sfxTick(); };
+  $('q').textContent = 'Look at the pictures!';
+  tick();
+  peekTimer = setInterval(() => {
+    if (--left > 0) { tick(); return; }
+    stopPeek();
+    const slot = $('board').querySelector('.ms-slot[data-slot="' + r.hide + '"]');
+    slot.className = 'ms-slot gap';
+    slot.textContent = '?';
+    words.forEach(b => b.disabled = false);
+    $('q').textContent = PARTS[3].q;
+  }, 1000);
+}
+
+function renderRound() {
+  stopPeek();
+  const r = ROUNDS[idx];
+  answered = false; mistakes = 0; sel = null; matched = 0;
+  $('card').className = 'card p' + r.part;
+  $('stepLabel').textContent = PARTS[r.part].label + ' · ' + (idx + 1) + '/' + ROUNDS.length;
+  $('q').textContent = PARTS[r.part].q;
+  $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
+  $('btnNext').className = 'next';
+  $('btnNext').textContent = idx === ROUNDS.length - 1 ? 'Finish!' : 'Next →';
+
+  $('board').innerHTML = roundHtml(r);
   renderDots();
+  if (r.part === 3) peek(r);
 }
 
 function setDot(good) {
@@ -2343,10 +2511,9 @@ $('board').addEventListener('click', e => {
 });
 
 function revealTap(b, r) {
-  if (b.dataset.rv === 'check') { revealAll(r); return; }
   if (b.dataset.rv !== 'tile') return;
   const board = $('rvBoard');
-  if (board) board.classList.add('play');
+  if (board) { board.classList.add('play'); const hand = board.querySelector('.rv-hand'); if (hand) hand.remove(); }
   b.classList.add('open');
   b.disabled = true;
   sfxTick();
@@ -2355,13 +2522,11 @@ function revealTap(b, r) {
 function revealAll(r) {
   if (answered) return;
   const board = $('rvBoard');
-  if (board) board.classList.add('play');
+  if (board) { board.classList.add('play'); const hand = board.querySelector('.rv-hand'); if (hand) hand.remove(); }
   $('board').querySelectorAll('.rv-tile').forEach((t, i) => {
     t.disabled = true;
     setTimeout(() => t.classList.add('open'), i * 70);
   });
-  const chk = $('board').querySelector('.rv-check');
-  if (chk) chk.style.display = 'none';
   finishRound(W(r.hide), WORDS[r.hide]);
 }
 
