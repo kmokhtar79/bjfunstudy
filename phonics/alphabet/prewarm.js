@@ -1,5 +1,7 @@
-/* Fun Study - alphabet: warm the browser cache so a letter page opens with its pictures already there.
+/* Fun Study - alphabet: warm the browser cache so a letter page opens with its pictures and voices already there.
    Runs quietly in the background: this page's own pictures and voices first, then the following letters.
+   Pictures are warmed with an Image; voices are fetched whole, so the complete response sits in the HTTP
+   cache (a media element asks with a Range header and that reply is not reused from one page to the next).
    Nothing here is needed for the page to work - if this file is missing the page still plays normally. */
 (function () {
   var PAGES = {
@@ -181,24 +183,44 @@
   state.total = queue.length;
   if (!queue.length) return;
 
-  function warm(item, next) {
+  var KEEP = [];   // keeps warmed media elements alive so their download is not cancelled
+
+  function warmAudio(u, done) {
     var finished = false;
-    var done = function () { if (!finished) { finished = true; state.done++; next(); } };
-    var timer = setTimeout(done, 9000);
-    var ok = function () { clearTimeout(timer); done(); };
-    try {
-      if (item.k === 'i') {
-        var im = new Image();
-        im.onload = ok; im.onerror = ok;
-        im.src = item.u;
-      } else {
+    var fin = function () { if (!finished) { finished = true; done(); } };
+    var timer = setTimeout(fin, 9000);
+    var ok = function () { clearTimeout(timer); fin(); };
+    var viaElement = function () {
+      try {
         var a = new Audio();
         a.preload = 'auto';
         a.addEventListener('loadeddata', ok);
         a.addEventListener('error', ok);
-        a.src = item.u;
+        a.src = u;
         if (a.load) a.load();
-      }
+        if (KEEP.length > 60) KEEP.shift();
+        KEEP.push(a);
+      } catch (e) { ok(); }
+    };
+    try {
+      if (!window.fetch) { viaElement(); return; }
+      // fetch the whole file: a complete 200 response lands in the HTTP cache, so any later page
+      // can play it without downloading again. (A media element asks with a Range header and the
+      // 206 reply it gets is not reused from one page to the next - that is why voices were slow.)
+      fetch(u).then(function (r) { return r.arrayBuffer(); }).then(ok, viaElement);
+    } catch (e) { viaElement(); }
+  }
+
+  function warm(item, next) {
+    var finished = false;
+    var done = function () { if (!finished) { finished = true; state.done++; next(); } };
+    if (item.k === 'a') { warmAudio(item.u, done); return; }
+    var timer = setTimeout(done, 9000);
+    var ok = function () { clearTimeout(timer); done(); };
+    try {
+      var im = new Image();
+      im.onload = ok; im.onerror = ok;
+      im.src = item.u;
     } catch (e) { clearTimeout(timer); done(); }
   }
 
